@@ -1,0 +1,1225 @@
+
+Zero-plain.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <Zero_plain_initialize>:
+   0:	2230      	movs	r2, #48	; 0x30
+   2:	2100      	movs	r1, #0
+   4:	f7ff bffe 	b.w	0 <memset>
+
+00000008 <Zero_plain_OverwriteWithZeroes>:
+   8:	460a      	mov	r2, r1
+   a:	2100      	movs	r1, #0
+   c:	f7ff bffe 	b.w	0 <memset>
+
+00000010 <Zero_plain_OverwriteBytes>:
+  10:	2b30      	cmp	r3, #48	; 0x30
+  12:	d118      	bne.n	46 <Zero_plain_OverwriteBytes+0x36>
+  14:	680b      	ldr	r3, [r1, #0]
+  16:	6003      	str	r3, [r0, #0]
+  18:	684b      	ldr	r3, [r1, #4]
+  1a:	6043      	str	r3, [r0, #4]
+  1c:	688b      	ldr	r3, [r1, #8]
+  1e:	6083      	str	r3, [r0, #8]
+  20:	68cb      	ldr	r3, [r1, #12]
+  22:	60c3      	str	r3, [r0, #12]
+  24:	690b      	ldr	r3, [r1, #16]
+  26:	6103      	str	r3, [r0, #16]
+  28:	694b      	ldr	r3, [r1, #20]
+  2a:	6143      	str	r3, [r0, #20]
+  2c:	698b      	ldr	r3, [r1, #24]
+  2e:	6183      	str	r3, [r0, #24]
+  30:	69cb      	ldr	r3, [r1, #28]
+  32:	61c3      	str	r3, [r0, #28]
+  34:	6a0b      	ldr	r3, [r1, #32]
+  36:	6203      	str	r3, [r0, #32]
+  38:	6a4b      	ldr	r3, [r1, #36]	; 0x24
+  3a:	6243      	str	r3, [r0, #36]	; 0x24
+  3c:	6a8b      	ldr	r3, [r1, #40]	; 0x28
+  3e:	6283      	str	r3, [r0, #40]	; 0x28
+  40:	6acb      	ldr	r3, [r1, #44]	; 0x2c
+  42:	62c3      	str	r3, [r0, #44]	; 0x2c
+  44:	4770      	bx	lr
+  46:	b500      	push	{lr}
+  48:	4696      	mov	lr, r2
+  4a:	4470      	add	r0, lr
+  4c:	461a      	mov	r2, r3
+  4e:	f85d eb04 	ldr.w	lr, [sp], #4
+  52:	f7ff bffe 	b.w	0 <memcpy>
+  56:	bf00      	nop
+
+00000058 <Zero_plain_Permute_1round>:
+  58:	6a03      	ldr	r3, [r0, #32]
+  5a:	6802      	ldr	r2, [r0, #0]
+  5c:	6a41      	ldr	r1, [r0, #36]	; 0x24
+  5e:	ea4f 5cf3 	mov.w	ip, r3, ror #23
+  62:	6ac3      	ldr	r3, [r0, #44]	; 0x2c
+  64:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  68:	6a84      	ldr	r4, [r0, #40]	; 0x28
+  6a:	6887      	ldr	r7, [r0, #8]
+  6c:	68c5      	ldr	r5, [r0, #12]
+  6e:	f8d0 b010 	ldr.w	fp, [r0, #16]
+  72:	6846      	ldr	r6, [r0, #4]
+  74:	e9d0 8905 	ldrd	r8, r9, [r0, #20]
+  78:	ea4f 5eb3 	mov.w	lr, r3, ror #22
+  7c:	69c3      	ldr	r3, [r0, #28]
+  7e:	ea4f 54b4 	mov.w	r4, r4, ror #22
+  82:	ea84 33b3 	eor.w	r3, r4, r3, ror #14
+  86:	4053      	eors	r3, r2
+  88:	ea8c 32f8 	eor.w	r2, ip, r8, ror #15
+  8c:	ea4f 51f1 	mov.w	r1, r1, ror #23
+  90:	407a      	eors	r2, r7
+  92:	ea81 3af9 	eor.w	sl, r1, r9, ror #15
+  96:	ea82 72f2 	eor.w	r2, r2, r2, ror #31
+  9a:	ea8a 0a05 	eor.w	sl, sl, r5
+  9e:	4051      	eors	r1, r2
+  a0:	ea85 7572 	eor.w	r5, r5, r2, ror #29
+  a4:	ea4f 3232 	mov.w	r2, r2, ror #12
+  a8:	ea82 32f9 	eor.w	r2, r2, r9, ror #15
+  ac:	ea8e 39fb 	eor.w	r9, lr, fp, ror #15
+  b0:	ea89 0906 	eor.w	r9, r9, r6
+  b4:	ea83 73f3 	eor.w	r3, r3, r3, ror #31
+  b8:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+  bc:	ea8c 0c09 	eor.w	ip, ip, r9
+  c0:	ea8e 0e03 	eor.w	lr, lr, r3
+  c4:	ea87 7779 	eor.w	r7, r7, r9, ror #29
+  c8:	ea86 7673 	eor.w	r6, r6, r3, ror #29
+  cc:	ea4f 3939 	mov.w	r9, r9, ror #12
+  d0:	ea4f 3333 	mov.w	r3, r3, ror #12
+  d4:	ea89 39f8 	eor.w	r9, r9, r8, ror #15
+  d8:	ea83 3bfb 	eor.w	fp, r3, fp, ror #15
+  dc:	ea4f 78ba 	mov.w	r8, sl, ror #30
+  e0:	6803      	ldr	r3, [r0, #0]
+  e2:	b083      	sub	sp, #12
+  e4:	ea88 78fa 	eor.w	r8, r8, sl, ror #31
+  e8:	ea83 7378 	eor.w	r3, r3, r8, ror #29
+  ec:	9301      	str	r3, [sp, #4]
+  ee:	69c3      	ldr	r3, [r0, #28]
+  f0:	ea84 0408 	eor.w	r4, r4, r8
+  f4:	ea4f 3838 	mov.w	r8, r8, ror #12
+  f8:	ea88 38b3 	eor.w	r8, r8, r3, ror #14
+  fc:	ea6f 7af2 	mvn.w	sl, r2, ror #31
+ 100:	9b01      	ldr	r3, [sp, #4]
+ 102:	ea0a 4afc 	and.w	sl, sl, ip, ror #19
+ 106:	ea8a 0303 	eor.w	r3, sl, r3
+ 10a:	ea6f 0a0b 	mvn.w	sl, fp
+ 10e:	ea0a 5a34 	and.w	sl, sl, r4, ror #20
+ 112:	ea8a 0707 	eor.w	r7, sl, r7
+ 116:	ea6f 0a08 	mvn.w	sl, r8
+ 11a:	ea0a 4af1 	and.w	sl, sl, r1, ror #19
+ 11e:	ea8a 0606 	eor.w	r6, sl, r6
+ 122:	ea6f 0a09 	mvn.w	sl, r9
+ 126:	ea0a 5a3e 	and.w	sl, sl, lr, ror #20
+ 12a:	ea8a 0505 	eor.w	r5, sl, r5
+ 12e:	f083 0a02 	eor.w	sl, r3, #2
+ 132:	f8c0 a000 	str.w	sl, [r0]
+ 136:	ea2a 4afc 	bic.w	sl, sl, ip, ror #19
+ 13a:	ea8a 7af2 	eor.w	sl, sl, r2, ror #31
+ 13e:	f087 0202 	eor.w	r2, r7, #2
+ 142:	6082      	str	r2, [r0, #8]
+ 144:	ea22 5234 	bic.w	r2, r2, r4, ror #20
+ 148:	ea82 020b 	eor.w	r2, r2, fp
+ 14c:	f06f 0b02 	mvn.w	fp, #2
+ 150:	ea83 030b 	eor.w	r3, r3, fp
+ 154:	ea03 030a 	and.w	r3, r3, sl
+ 158:	ea83 43fc 	eor.w	r3, r3, ip, ror #19
+ 15c:	6203      	str	r3, [r0, #32]
+ 15e:	ea26 43f1 	bic.w	r3, r6, r1, ror #19
+ 162:	ea83 0308 	eor.w	r3, r3, r8
+ 166:	6046      	str	r6, [r0, #4]
+ 168:	6143      	str	r3, [r0, #20]
+ 16a:	ea23 0606 	bic.w	r6, r3, r6
+ 16e:	ea25 533e 	bic.w	r3, r5, lr, ror #20
+ 172:	ea83 0309 	eor.w	r3, r3, r9
+ 176:	ea87 070b 	eor.w	r7, r7, fp
+ 17a:	60c5      	str	r5, [r0, #12]
+ 17c:	4017      	ands	r7, r2
+ 17e:	ea23 0505 	bic.w	r5, r3, r5
+ 182:	ea87 5434 	eor.w	r4, r7, r4, ror #20
+ 186:	ea86 41f1 	eor.w	r1, r6, r1, ror #19
+ 18a:	ea85 553e 	eor.w	r5, r5, lr, ror #20
+ 18e:	f8c0 a010 	str.w	sl, [r0, #16]
+ 192:	6182      	str	r2, [r0, #24]
+ 194:	6284      	str	r4, [r0, #40]	; 0x28
+ 196:	6241      	str	r1, [r0, #36]	; 0x24
+ 198:	61c3      	str	r3, [r0, #28]
+ 19a:	62c5      	str	r5, [r0, #44]	; 0x2c
+ 19c:	b003      	add	sp, #12
+ 19e:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+ 1a2:	bf00      	nop
+
+000001a4 <Zero_plain_Permute_12rounds>:
+ 1a4:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+ 1a8:	4601      	mov	r1, r0
+ 1aa:	b087      	sub	sp, #28
+ 1ac:	e9d0 7505 	ldrd	r7, r5, [r0, #20]
+ 1b0:	f8d0 900c 	ldr.w	r9, [r0, #12]
+ 1b4:	f8d0 e000 	ldr.w	lr, [r0]
+ 1b8:	6a40      	ldr	r0, [r0, #36]	; 0x24
+ 1ba:	9101      	str	r1, [sp, #4]
+ 1bc:	f8d1 801c 	ldr.w	r8, [r1, #28]
+ 1c0:	6a0b      	ldr	r3, [r1, #32]
+ 1c2:	6a8a      	ldr	r2, [r1, #40]	; 0x28
+ 1c4:	ea4f 5bf0 	mov.w	fp, r0, ror #23
+ 1c8:	6888      	ldr	r0, [r1, #8]
+ 1ca:	6ac9      	ldr	r1, [r1, #44]	; 0x2c
+ 1cc:	ea8b 36f5 	eor.w	r6, fp, r5, ror #15
+ 1d0:	ea86 0409 	eor.w	r4, r6, r9
+ 1d4:	ea4f 5cb1 	mov.w	ip, r1, ror #22
+ 1d8:	9901      	ldr	r1, [sp, #4]
+ 1da:	ea4f 52b2 	mov.w	r2, r2, ror #22
+ 1de:	ea4f 76b4 	mov.w	r6, r4, ror #30
+ 1e2:	ea86 76f4 	eor.w	r6, r6, r4, ror #31
+ 1e6:	690c      	ldr	r4, [r1, #16]
+ 1e8:	ea82 31b8 	eor.w	r1, r2, r8, ror #14
+ 1ec:	ea4f 53f3 	mov.w	r3, r3, ror #23
+ 1f0:	4072      	eors	r2, r6
+ 1f2:	ea81 010e 	eor.w	r1, r1, lr
+ 1f6:	ea8e 7e76 	eor.w	lr, lr, r6, ror #29
+ 1fa:	ea4f 3636 	mov.w	r6, r6, ror #12
+ 1fe:	ea86 38b8 	eor.w	r8, r6, r8, ror #14
+ 202:	ea83 36f7 	eor.w	r6, r3, r7, ror #15
+ 206:	4046      	eors	r6, r0
+ 208:	ea86 76f6 	eor.w	r6, r6, r6, ror #31
+ 20c:	ea8b 0a06 	eor.w	sl, fp, r6
+ 210:	ea89 7976 	eor.w	r9, r9, r6, ror #29
+ 214:	ea4f 3636 	mov.w	r6, r6, ror #12
+ 218:	ea86 35f5 	eor.w	r5, r6, r5, ror #15
+ 21c:	9e01      	ldr	r6, [sp, #4]
+ 21e:	f8d6 b004 	ldr.w	fp, [r6, #4]
+ 222:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 226:	ea8c 36f4 	eor.w	r6, ip, r4, ror #15
+ 22a:	ea86 060b 	eor.w	r6, r6, fp
+ 22e:	ea8c 0c01 	eor.w	ip, ip, r1
+ 232:	ea8b 7b71 	eor.w	fp, fp, r1, ror #29
+ 236:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 23a:	ea81 31f4 	eor.w	r1, r1, r4, ror #15
+ 23e:	ea6f 0408 	mvn.w	r4, r8
+ 242:	ea04 44fa 	and.w	r4, r4, sl, ror #19
+ 246:	ea84 0b0b 	eor.w	fp, r4, fp
+ 24a:	ea86 76f6 	eor.w	r6, r6, r6, ror #31
+ 24e:	43cc      	mvns	r4, r1
+ 250:	ea80 7076 	eor.w	r0, r0, r6, ror #29
+ 254:	ea04 5432 	and.w	r4, r4, r2, ror #20
+ 258:	4044      	eors	r4, r0
+ 25a:	ea2b 40fa 	bic.w	r0, fp, sl, ror #19
+ 25e:	4073      	eors	r3, r6
+ 260:	ea80 0808 	eor.w	r8, r0, r8
+ 264:	ea4f 3636 	mov.w	r6, r6, ror #12
+ 268:	ea6f 70f5 	mvn.w	r0, r5, ror #31
+ 26c:	ea86 36f7 	eor.w	r6, r6, r7, ror #15
+ 270:	ea00 40f3 	and.w	r0, r0, r3, ror #19
+ 274:	ea80 000e 	eor.w	r0, r0, lr
+ 278:	ea28 070b 	bic.w	r7, r8, fp
+ 27c:	ea6f 0e06 	mvn.w	lr, r6
+ 280:	ea0e 5e3c 	and.w	lr, lr, ip, ror #20
+ 284:	ea87 47fa 	eor.w	r7, r7, sl, ror #19
+ 288:	ea8e 0e09 	eor.w	lr, lr, r9
+ 28c:	ea4f 57f7 	mov.w	r7, r7, ror #23
+ 290:	f084 0902 	eor.w	r9, r4, #2
+ 294:	9700      	str	r7, [sp, #0]
+ 296:	f06f 0a02 	mvn.w	sl, #2
+ 29a:	ea29 5732 	bic.w	r7, r9, r2, ror #20
+ 29e:	ea84 0a0a 	eor.w	sl, r4, sl
+ 2a2:	ea87 0401 	eor.w	r4, r7, r1
+ 2a6:	ea0a 0a04 	and.w	sl, sl, r4
+ 2aa:	ea8a 5232 	eor.w	r2, sl, r2, ror #20
+ 2ae:	f080 0102 	eor.w	r1, r0, #2
+ 2b2:	f06f 0a02 	mvn.w	sl, #2
+ 2b6:	ea80 0a0a 	eor.w	sl, r0, sl
+ 2ba:	ea21 40f3 	bic.w	r0, r1, r3, ror #19
+ 2be:	ea80 70f5 	eor.w	r0, r0, r5, ror #31
+ 2c2:	9d00      	ldr	r5, [sp, #0]
+ 2c4:	ea2e 573c 	bic.w	r7, lr, ip, ror #20
+ 2c8:	4077      	eors	r7, r6
+ 2ca:	ea0a 0a00 	and.w	sl, sl, r0
+ 2ce:	ea85 36f4 	eor.w	r6, r5, r4, ror #15
+ 2d2:	ea8a 43f3 	eor.w	r3, sl, r3, ror #19
+ 2d6:	ea86 0a0e 	eor.w	sl, r6, lr
+ 2da:	ea27 050e 	bic.w	r5, r7, lr
+ 2de:	ea4f 76ba 	mov.w	r6, sl, ror #30
+ 2e2:	ea85 5c3c 	eor.w	ip, r5, ip, ror #20
+ 2e6:	ea86 76fa 	eor.w	r6, r6, sl, ror #31
+ 2ea:	ea81 35b7 	eor.w	r5, r1, r7, ror #14
+ 2ee:	ea86 5ab2 	eor.w	sl, r6, r2, ror #22
+ 2f2:	ea85 55b2 	eor.w	r5, r5, r2, ror #22
+ 2f6:	ea81 7276 	eor.w	r2, r1, r6, ror #29
+ 2fa:	9202      	str	r2, [sp, #8]
+ 2fc:	ea85 75f5 	eor.w	r5, r5, r5, ror #31
+ 300:	ea8b 52bc 	eor.w	r2, fp, ip, ror #22
+ 304:	ea4f 3636 	mov.w	r6, r6, ror #12
+ 308:	ea85 5cbc 	eor.w	ip, r5, ip, ror #22
+ 30c:	ea86 36b7 	eor.w	r6, r6, r7, ror #14
+ 310:	ea8b 7b75 	eor.w	fp, fp, r5, ror #29
+ 314:	ea89 37f8 	eor.w	r7, r9, r8, ror #15
+ 318:	ea82 32f0 	eor.w	r2, r2, r0, ror #15
+ 31c:	ea4f 3535 	mov.w	r5, r5, ror #12
+ 320:	ea82 72f2 	eor.w	r2, r2, r2, ror #31
+ 324:	ea85 35f0 	eor.w	r5, r5, r0, ror #15
+ 328:	ea87 57f3 	eor.w	r7, r7, r3, ror #23
+ 32c:	9800      	ldr	r0, [sp, #0]
+ 32e:	ea82 51f3 	eor.w	r1, r2, r3, ror #23
+ 332:	ea87 77f7 	eor.w	r7, r7, r7, ror #31
+ 336:	ea89 7972 	eor.w	r9, r9, r2, ror #29
+ 33a:	ea4f 3232 	mov.w	r2, r2, ror #12
+ 33e:	4078      	eors	r0, r7
+ 340:	ea82 38f8 	eor.w	r8, r2, r8, ror #15
+ 344:	ea8e 7e77 	eor.w	lr, lr, r7, ror #29
+ 348:	43ea      	mvns	r2, r5
+ 34a:	ea4f 3737 	mov.w	r7, r7, ror #12
+ 34e:	ea87 37f4 	eor.w	r7, r7, r4, ror #15
+ 352:	ea02 523a 	and.w	r2, r2, sl, ror #20
+ 356:	43f4      	mvns	r4, r6
+ 358:	ea6f 0308 	mvn.w	r3, r8
+ 35c:	ea82 0209 	eor.w	r2, r2, r9
+ 360:	ea03 533c 	and.w	r3, r3, ip, ror #20
+ 364:	ea04 44f0 	and.w	r4, r4, r0, ror #19
+ 368:	ea84 040b 	eor.w	r4, r4, fp
+ 36c:	ea83 0e0e 	eor.w	lr, r3, lr
+ 370:	f06f 0b02 	mvn.w	fp, #2
+ 374:	f082 0302 	eor.w	r3, r2, #2
+ 378:	9300      	str	r3, [sp, #0]
+ 37a:	ea82 0b0b 	eor.w	fp, r2, fp
+ 37e:	ea6f 73f7 	mvn.w	r3, r7, ror #31
+ 382:	9a02      	ldr	r2, [sp, #8]
+ 384:	ea03 43f1 	and.w	r3, r3, r1, ror #19
+ 388:	4053      	eors	r3, r2
+ 38a:	9a00      	ldr	r2, [sp, #0]
+ 38c:	ea24 49f0 	bic.w	r9, r4, r0, ror #19
+ 390:	ea89 0606 	eor.w	r6, r9, r6
+ 394:	ea22 593a 	bic.w	r9, r2, sl, ror #20
+ 398:	ea89 0505 	eor.w	r5, r9, r5
+ 39c:	ea2e 593c 	bic.w	r9, lr, ip, ror #20
+ 3a0:	ea89 0808 	eor.w	r8, r9, r8
+ 3a4:	ea26 0904 	bic.w	r9, r6, r4
+ 3a8:	ea0b 0205 	and.w	r2, fp, r5
+ 3ac:	ea89 40f0 	eor.w	r0, r9, r0, ror #19
+ 3b0:	f083 0b04 	eor.w	fp, r3, #4
+ 3b4:	ea2b 49f1 	bic.w	r9, fp, r1, ror #19
+ 3b8:	ea4f 50f0 	mov.w	r0, r0, ror #23
+ 3bc:	f083 0304 	eor.w	r3, r3, #4
+ 3c0:	ea89 77f7 	eor.w	r7, r9, r7, ror #31
+ 3c4:	ea82 523a 	eor.w	r2, r2, sl, ror #20
+ 3c8:	43db      	mvns	r3, r3
+ 3ca:	ea80 3af5 	eor.w	sl, r0, r5, ror #15
+ 3ce:	ea8a 0a0e 	eor.w	sl, sl, lr
+ 3d2:	ea28 090e 	bic.w	r9, r8, lr
+ 3d6:	403b      	ands	r3, r7
+ 3d8:	ea89 593c 	eor.w	r9, r9, ip, ror #20
+ 3dc:	ea83 43f1 	eor.w	r3, r3, r1, ror #19
+ 3e0:	ea4f 7cba 	mov.w	ip, sl, ror #30
+ 3e4:	ea8b 31b8 	eor.w	r1, fp, r8, ror #14
+ 3e8:	ea8c 7cfa 	eor.w	ip, ip, sl, ror #31
+ 3ec:	ea81 51b2 	eor.w	r1, r1, r2, ror #22
+ 3f0:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 3f4:	ea8c 52b2 	eor.w	r2, ip, r2, ror #22
+ 3f8:	ea8b 7b7c 	eor.w	fp, fp, ip, ror #29
+ 3fc:	ea4f 3c3c 	mov.w	ip, ip, ror #12
+ 400:	9203      	str	r2, [sp, #12]
+ 402:	ea8c 38b8 	eor.w	r8, ip, r8, ror #14
+ 406:	ea81 52b9 	eor.w	r2, r1, r9, ror #22
+ 40a:	ea84 5cb9 	eor.w	ip, r4, r9, ror #22
+ 40e:	ea84 7471 	eor.w	r4, r4, r1, ror #29
+ 412:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 416:	ea8c 3cf7 	eor.w	ip, ip, r7, ror #15
+ 41a:	ea81 37f7 	eor.w	r7, r1, r7, ror #15
+ 41e:	9900      	ldr	r1, [sp, #0]
+ 420:	9202      	str	r2, [sp, #8]
+ 422:	ea81 39f6 	eor.w	r9, r1, r6, ror #15
+ 426:	ea89 59f3 	eor.w	r9, r9, r3, ror #23
+ 42a:	ea8c 7cfc 	eor.w	ip, ip, ip, ror #31
+ 42e:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+ 432:	ea81 7a7c 	eor.w	sl, r1, ip, ror #29
+ 436:	ea80 0009 	eor.w	r0, r0, r9
+ 43a:	ea8c 53f3 	eor.w	r3, ip, r3, ror #23
+ 43e:	ea8e 7e79 	eor.w	lr, lr, r9, ror #29
+ 442:	ea4f 3c3c 	mov.w	ip, ip, ror #12
+ 446:	ea4f 3939 	mov.w	r9, r9, ror #12
+ 44a:	ea89 32f5 	eor.w	r2, r9, r5, ror #15
+ 44e:	ea8c 36f6 	eor.w	r6, ip, r6, ror #15
+ 452:	9d03      	ldr	r5, [sp, #12]
+ 454:	9200      	str	r2, [sp, #0]
+ 456:	ea6f 0c08 	mvn.w	ip, r8
+ 45a:	ea0c 4cf0 	and.w	ip, ip, r0, ror #19
+ 45e:	43f9      	mvns	r1, r7
+ 460:	ea8c 0404 	eor.w	r4, ip, r4
+ 464:	ea01 5135 	and.w	r1, r1, r5, ror #20
+ 468:	ea6f 7cf2 	mvn.w	ip, r2, ror #31
+ 46c:	ea81 010a 	eor.w	r1, r1, sl
+ 470:	ea0c 4cf3 	and.w	ip, ip, r3, ror #19
+ 474:	9a02      	ldr	r2, [sp, #8]
+ 476:	9203      	str	r2, [sp, #12]
+ 478:	ea8c 0b0b 	eor.w	fp, ip, fp
+ 47c:	ea21 5c35 	bic.w	ip, r1, r5, ror #20
+ 480:	ea8c 0707 	eor.w	r7, ip, r7
+ 484:	ea6f 0c06 	mvn.w	ip, r6
+ 488:	ea0c 5c32 	and.w	ip, ip, r2, ror #20
+ 48c:	ea8c 0e0e 	eor.w	lr, ip, lr
+ 490:	ea24 4cf0 	bic.w	ip, r4, r0, ror #19
+ 494:	ea8c 0808 	eor.w	r8, ip, r8
+ 498:	9702      	str	r7, [sp, #8]
+ 49a:	ea27 0c01 	bic.w	ip, r7, r1
+ 49e:	f08b 0707 	eor.w	r7, fp, #7
+ 4a2:	ea8c 5235 	eor.w	r2, ip, r5, ror #20
+ 4a6:	463d      	mov	r5, r7
+ 4a8:	9f03      	ldr	r7, [sp, #12]
+ 4aa:	ea85 5ab2 	eor.w	sl, r5, r2, ror #22
+ 4ae:	ea2e 5c37 	bic.w	ip, lr, r7, ror #20
+ 4b2:	462f      	mov	r7, r5
+ 4b4:	9d02      	ldr	r5, [sp, #8]
+ 4b6:	9704      	str	r7, [sp, #16]
+ 4b8:	ea8c 0606 	eor.w	r6, ip, r6
+ 4bc:	ea28 0c04 	bic.w	ip, r8, r4
+ 4c0:	ea8c 40f0 	eor.w	r0, ip, r0, ror #19
+ 4c4:	ea8e 3cf5 	eor.w	ip, lr, r5, ror #15
+ 4c8:	9d00      	ldr	r5, [sp, #0]
+ 4ca:	ea27 49f3 	bic.w	r9, r7, r3, ror #19
+ 4ce:	f08b 0b07 	eor.w	fp, fp, #7
+ 4d2:	ea89 75f5 	eor.w	r5, r9, r5, ror #31
+ 4d6:	ea6f 0b0b 	mvn.w	fp, fp
+ 4da:	9f03      	ldr	r7, [sp, #12]
+ 4dc:	ea8c 5cf0 	eor.w	ip, ip, r0, ror #23
+ 4e0:	ea0b 0b05 	and.w	fp, fp, r5
+ 4e4:	ea8b 43f3 	eor.w	r3, fp, r3, ror #19
+ 4e8:	ea26 090e 	bic.w	r9, r6, lr
+ 4ec:	ea4f 7bbc 	mov.w	fp, ip, ror #30
+ 4f0:	ea89 5937 	eor.w	r9, r9, r7, ror #20
+ 4f4:	ea8b 7cfc 	eor.w	ip, fp, ip, ror #31
+ 4f8:	9f04      	ldr	r7, [sp, #16]
+ 4fa:	ea8a 3ab6 	eor.w	sl, sl, r6, ror #14
+ 4fe:	ea8a 7afa 	eor.w	sl, sl, sl, ror #31
+ 502:	ea4f 3b3c 	mov.w	fp, ip, ror #12
+ 506:	ea8c 52b2 	eor.w	r2, ip, r2, ror #22
+ 50a:	ea87 777c 	eor.w	r7, r7, ip, ror #29
+ 50e:	ea8b 3bb6 	eor.w	fp, fp, r6, ror #14
+ 512:	ea84 5cb9 	eor.w	ip, r4, r9, ror #22
+ 516:	ea4f 363a 	mov.w	r6, sl, ror #12
+ 51a:	ea86 36f5 	eor.w	r6, r6, r5, ror #15
+ 51e:	ea8c 35f5 	eor.w	r5, ip, r5, ror #15
+ 522:	ea81 3cf8 	eor.w	ip, r1, r8, ror #15
+ 526:	9703      	str	r7, [sp, #12]
+ 528:	ea8c 5cf3 	eor.w	ip, ip, r3, ror #23
+ 52c:	ea8a 57b9 	eor.w	r7, sl, r9, ror #22
+ 530:	9700      	str	r7, [sp, #0]
+ 532:	ea8c 7cfc 	eor.w	ip, ip, ip, ror #31
+ 536:	9f02      	ldr	r7, [sp, #8]
+ 538:	ea8c 50f0 	eor.w	r0, ip, r0, ror #23
+ 53c:	ea8e 7e7c 	eor.w	lr, lr, ip, ror #29
+ 540:	ea4f 3c3c 	mov.w	ip, ip, ror #12
+ 544:	ea8c 37f7 	eor.w	r7, ip, r7, ror #15
+ 548:	ea6f 0c06 	mvn.w	ip, r6
+ 54c:	ea85 75f5 	eor.w	r5, r5, r5, ror #31
+ 550:	ea84 747a 	eor.w	r4, r4, sl, ror #29
+ 554:	ea0c 5c32 	and.w	ip, ip, r2, ror #20
+ 558:	ea6f 0a0b 	mvn.w	sl, fp
+ 55c:	ea8c 7c75 	eor.w	ip, ip, r5, ror #29
+ 560:	ea0a 4af0 	and.w	sl, sl, r0, ror #19
+ 564:	ea8a 0a04 	eor.w	sl, sl, r4
+ 568:	ea85 53f3 	eor.w	r3, r5, r3, ror #23
+ 56c:	9c03      	ldr	r4, [sp, #12]
+ 56e:	ea8c 0101 	eor.w	r1, ip, r1
+ 572:	ea4f 3535 	mov.w	r5, r5, ror #12
+ 576:	ea6f 79f7 	mvn.w	r9, r7, ror #31
+ 57a:	ea85 38f8 	eor.w	r8, r5, r8, ror #15
+ 57e:	ea09 49f3 	and.w	r9, r9, r3, ror #19
+ 582:	f081 0503 	eor.w	r5, r1, #3
+ 586:	9502      	str	r5, [sp, #8]
+ 588:	ea89 0904 	eor.w	r9, r9, r4
+ 58c:	ea25 5432 	bic.w	r4, r5, r2, ror #20
+ 590:	9d00      	ldr	r5, [sp, #0]
+ 592:	4066      	eors	r6, r4
+ 594:	ea6f 0408 	mvn.w	r4, r8
+ 598:	ea04 5435 	and.w	r4, r4, r5, ror #20
+ 59c:	ea84 0e0e 	eor.w	lr, r4, lr
+ 5a0:	ea2a 4cf0 	bic.w	ip, sl, r0, ror #19
+ 5a4:	f081 0103 	eor.w	r1, r1, #3
+ 5a8:	ea8c 0b0b 	eor.w	fp, ip, fp
+ 5ac:	ea2e 5535 	bic.w	r5, lr, r5, ror #20
+ 5b0:	f089 0c03 	eor.w	ip, r9, #3
+ 5b4:	43c9      	mvns	r1, r1
+ 5b6:	ea85 0808 	eor.w	r8, r5, r8
+ 5ba:	4031      	ands	r1, r6
+ 5bc:	ea2c 45f3 	bic.w	r5, ip, r3, ror #19
+ 5c0:	f089 0903 	eor.w	r9, r9, #3
+ 5c4:	ea85 77f7 	eor.w	r7, r5, r7, ror #31
+ 5c8:	ea81 5232 	eor.w	r2, r1, r2, ror #20
+ 5cc:	ea6f 0909 	mvn.w	r9, r9
+ 5d0:	ea2b 010a 	bic.w	r1, fp, sl
+ 5d4:	9d00      	ldr	r5, [sp, #0]
+ 5d6:	ea81 40f0 	eor.w	r0, r1, r0, ror #19
+ 5da:	ea8c 54b2 	eor.w	r4, ip, r2, ror #22
+ 5de:	ea8e 31f6 	eor.w	r1, lr, r6, ror #15
+ 5e2:	ea09 0907 	and.w	r9, r9, r7
+ 5e6:	ea81 51f0 	eor.w	r1, r1, r0, ror #23
+ 5ea:	ea89 43f3 	eor.w	r3, r9, r3, ror #19
+ 5ee:	ea84 34b8 	eor.w	r4, r4, r8, ror #14
+ 5f2:	ea28 090e 	bic.w	r9, r8, lr
+ 5f6:	ea84 74f4 	eor.w	r4, r4, r4, ror #31
+ 5fa:	ea89 5935 	eor.w	r9, r9, r5, ror #20
+ 5fe:	ea4f 75b1 	mov.w	r5, r1, ror #30
+ 602:	ea85 71f1 	eor.w	r1, r5, r1, ror #31
+ 606:	ea4f 3534 	mov.w	r5, r4, ror #12
+ 60a:	ea85 35f7 	eor.w	r5, r5, r7, ror #15
+ 60e:	9500      	str	r5, [sp, #0]
+ 610:	ea81 52b2 	eor.w	r2, r1, r2, ror #22
+ 614:	9d02      	ldr	r5, [sp, #8]
+ 616:	ea8c 7c71 	eor.w	ip, ip, r1, ror #29
+ 61a:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 61e:	ea81 38b8 	eor.w	r8, r1, r8, ror #14
+ 622:	ea8a 51b9 	eor.w	r1, sl, r9, ror #22
+ 626:	ea81 37f7 	eor.w	r7, r1, r7, ror #15
+ 62a:	ea85 31fb 	eor.w	r1, r5, fp, ror #15
+ 62e:	ea81 51f3 	eor.w	r1, r1, r3, ror #23
+ 632:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 636:	ea81 50f0 	eor.w	r0, r1, r0, ror #23
+ 63a:	ea8e 7e71 	eor.w	lr, lr, r1, ror #29
+ 63e:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 642:	ea81 31f6 	eor.w	r1, r1, r6, ror #15
+ 646:	9e00      	ldr	r6, [sp, #0]
+ 648:	43f6      	mvns	r6, r6
+ 64a:	ea87 77f7 	eor.w	r7, r7, r7, ror #31
+ 64e:	ea06 5632 	and.w	r6, r6, r2, ror #20
+ 652:	ea87 53f3 	eor.w	r3, r7, r3, ror #23
+ 656:	ea86 7677 	eor.w	r6, r6, r7, ror #29
+ 65a:	ea4f 3737 	mov.w	r7, r7, ror #12
+ 65e:	ea87 3bfb 	eor.w	fp, r7, fp, ror #15
+ 662:	406e      	eors	r6, r5
+ 664:	ea6f 0708 	mvn.w	r7, r8
+ 668:	ea84 59b9 	eor.w	r9, r4, r9, ror #22
+ 66c:	f086 0503 	eor.w	r5, r6, #3
+ 670:	ea8a 7474 	eor.w	r4, sl, r4, ror #29
+ 674:	ea07 47f0 	and.w	r7, r7, r0, ror #19
+ 678:	9502      	str	r5, [sp, #8]
+ 67a:	4067      	eors	r7, r4
+ 67c:	ea25 5432 	bic.w	r4, r5, r2, ror #20
+ 680:	9d00      	ldr	r5, [sp, #0]
+ 682:	f086 0603 	eor.w	r6, r6, #3
+ 686:	4065      	eors	r5, r4
+ 688:	43f6      	mvns	r6, r6
+ 68a:	402e      	ands	r6, r5
+ 68c:	ea86 5232 	eor.w	r2, r6, r2, ror #20
+ 690:	ea6f 040b 	mvn.w	r4, fp
+ 694:	ea27 46f0 	bic.w	r6, r7, r0, ror #19
+ 698:	ea86 0808 	eor.w	r8, r6, r8
+ 69c:	ea6f 7af1 	mvn.w	sl, r1, ror #31
+ 6a0:	ea04 5439 	and.w	r4, r4, r9, ror #20
+ 6a4:	9200      	str	r2, [sp, #0]
+ 6a6:	ea84 040e 	eor.w	r4, r4, lr
+ 6aa:	ea0a 4af3 	and.w	sl, sl, r3, ror #19
+ 6ae:	ea28 0e07 	bic.w	lr, r8, r7
+ 6b2:	ea8e 4ef0 	eor.w	lr, lr, r0, ror #19
+ 6b6:	ea8a 0a0c 	eor.w	sl, sl, ip
+ 6ba:	9800      	ldr	r0, [sp, #0]
+ 6bc:	f08a 0c06 	eor.w	ip, sl, #6
+ 6c0:	464a      	mov	r2, r9
+ 6c2:	ea24 5939 	bic.w	r9, r4, r9, ror #20
+ 6c6:	ea89 0b0b 	eor.w	fp, r9, fp
+ 6ca:	f08a 0a06 	eor.w	sl, sl, #6
+ 6ce:	ea8c 59b0 	eor.w	r9, ip, r0, ror #22
+ 6d2:	ea2c 40f3 	bic.w	r0, ip, r3, ror #19
+ 6d6:	ea80 71f1 	eor.w	r1, r0, r1, ror #31
+ 6da:	ea6f 0a0a 	mvn.w	sl, sl
+ 6de:	ea84 36f5 	eor.w	r6, r4, r5, ror #15
+ 6e2:	ea0a 0001 	and.w	r0, sl, r1
+ 6e6:	ea86 56fe 	eor.w	r6, r6, lr, ror #23
+ 6ea:	ea80 40f3 	eor.w	r0, r0, r3, ror #19
+ 6ee:	ea2b 0304 	bic.w	r3, fp, r4
+ 6f2:	ea83 5332 	eor.w	r3, r3, r2, ror #20
+ 6f6:	ea4f 7ab6 	mov.w	sl, r6, ror #30
+ 6fa:	9a00      	ldr	r2, [sp, #0]
+ 6fc:	ea8a 76f6 	eor.w	r6, sl, r6, ror #31
+ 700:	ea89 39bb 	eor.w	r9, r9, fp, ror #14
+ 704:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+ 708:	ea86 52b2 	eor.w	r2, r6, r2, ror #22
+ 70c:	9203      	str	r2, [sp, #12]
+ 70e:	ea89 52b3 	eor.w	r2, r9, r3, ror #22
+ 712:	9200      	str	r2, [sp, #0]
+ 714:	9a02      	ldr	r2, [sp, #8]
+ 716:	ea8c 7a76 	eor.w	sl, ip, r6, ror #29
+ 71a:	ea87 5cb3 	eor.w	ip, r7, r3, ror #22
+ 71e:	ea82 33f8 	eor.w	r3, r2, r8, ror #15
+ 722:	ea83 53f0 	eor.w	r3, r3, r0, ror #23
+ 726:	ea4f 3636 	mov.w	r6, r6, ror #12
+ 72a:	ea86 36bb 	eor.w	r6, r6, fp, ror #14
+ 72e:	ea83 73f3 	eor.w	r3, r3, r3, ror #31
+ 732:	ea4f 3b39 	mov.w	fp, r9, ror #12
+ 736:	ea8b 3bf1 	eor.w	fp, fp, r1, ror #15
+ 73a:	ea83 5efe 	eor.w	lr, r3, lr, ror #23
+ 73e:	ea87 7779 	eor.w	r7, r7, r9, ror #29
+ 742:	ea84 7973 	eor.w	r9, r4, r3, ror #29
+ 746:	9c03      	ldr	r4, [sp, #12]
+ 748:	ea4f 3333 	mov.w	r3, r3, ror #12
+ 74c:	ea83 35f5 	eor.w	r5, r3, r5, ror #15
+ 750:	ea8c 31f1 	eor.w	r1, ip, r1, ror #15
+ 754:	ea6f 030b 	mvn.w	r3, fp
+ 758:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 75c:	ea03 5334 	and.w	r3, r3, r4, ror #20
+ 760:	ea81 50f0 	eor.w	r0, r1, r0, ror #23
+ 764:	ea83 7371 	eor.w	r3, r3, r1, ror #29
+ 768:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 76c:	ea81 38f8 	eor.w	r8, r1, r8, ror #15
+ 770:	4053      	eors	r3, r2
+ 772:	43f1      	mvns	r1, r6
+ 774:	ea6f 7cf5 	mvn.w	ip, r5, ror #31
+ 778:	f083 0202 	eor.w	r2, r3, #2
+ 77c:	ea01 41fe 	and.w	r1, r1, lr, ror #19
+ 780:	ea0c 4cf0 	and.w	ip, ip, r0, ror #19
+ 784:	404f      	eors	r7, r1
+ 786:	ea8c 0c0a 	eor.w	ip, ip, sl
+ 78a:	9900      	ldr	r1, [sp, #0]
+ 78c:	9202      	str	r2, [sp, #8]
+ 78e:	ea22 5a34 	bic.w	sl, r2, r4, ror #20
+ 792:	f083 0302 	eor.w	r3, r3, #2
+ 796:	ea8a 0a0b 	eor.w	sl, sl, fp
+ 79a:	ea6f 0208 	mvn.w	r2, r8
+ 79e:	ea27 4bfe 	bic.w	fp, r7, lr, ror #19
+ 7a2:	43db      	mvns	r3, r3
+ 7a4:	ea8b 0b06 	eor.w	fp, fp, r6
+ 7a8:	ea02 5231 	and.w	r2, r2, r1, ror #20
+ 7ac:	ea03 030a 	and.w	r3, r3, sl
+ 7b0:	f08c 0605 	eor.w	r6, ip, #5
+ 7b4:	ea83 5334 	eor.w	r3, r3, r4, ror #20
+ 7b8:	ea89 0402 	eor.w	r4, r9, r2
+ 7bc:	ea2b 0207 	bic.w	r2, fp, r7
+ 7c0:	ea82 4efe 	eor.w	lr, r2, lr, ror #19
+ 7c4:	ea26 42f0 	bic.w	r2, r6, r0, ror #19
+ 7c8:	ea82 75f5 	eor.w	r5, r2, r5, ror #31
+ 7cc:	ea6f 0c06 	mvn.w	ip, r6
+ 7d0:	ea24 5931 	bic.w	r9, r4, r1, ror #20
+ 7d4:	ea0c 0c05 	and.w	ip, ip, r5
+ 7d8:	ea89 0808 	eor.w	r8, r9, r8
+ 7dc:	ea8c 4cf0 	eor.w	ip, ip, r0, ror #19
+ 7e0:	ea84 39fa 	eor.w	r9, r4, sl, ror #15
+ 7e4:	9800      	ldr	r0, [sp, #0]
+ 7e6:	ea89 59fe 	eor.w	r9, r9, lr, ror #23
+ 7ea:	ea28 0204 	bic.w	r2, r8, r4
+ 7ee:	ea82 5230 	eor.w	r2, r2, r0, ror #20
+ 7f2:	ea86 51b3 	eor.w	r1, r6, r3, ror #22
+ 7f6:	ea4f 70b9 	mov.w	r0, r9, ror #30
+ 7fa:	ea80 79f9 	eor.w	r9, r0, r9, ror #31
+ 7fe:	ea81 31b8 	eor.w	r1, r1, r8, ror #14
+ 802:	ea89 53b3 	eor.w	r3, r9, r3, ror #22
+ 806:	ea86 7079 	eor.w	r0, r6, r9, ror #29
+ 80a:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 80e:	ea4f 3939 	mov.w	r9, r9, ror #12
+ 812:	9003      	str	r0, [sp, #12]
+ 814:	ea89 36b8 	eor.w	r6, r9, r8, ror #14
+ 818:	ea4f 3031 	mov.w	r0, r1, ror #12
+ 81c:	ea87 58b2 	eor.w	r8, r7, r2, ror #22
+ 820:	ea80 30f5 	eor.w	r0, r0, r5, ror #15
+ 824:	ea88 35f5 	eor.w	r5, r8, r5, ror #15
+ 828:	ea81 58b2 	eor.w	r8, r1, r2, ror #22
+ 82c:	ea87 7171 	eor.w	r1, r7, r1, ror #29
+ 830:	9f02      	ldr	r7, [sp, #8]
+ 832:	f8cd 8000 	str.w	r8, [sp]
+ 836:	43c2      	mvns	r2, r0
+ 838:	ea87 38fb 	eor.w	r8, r7, fp, ror #15
+ 83c:	ea85 75f5 	eor.w	r5, r5, r5, ror #31
+ 840:	ea88 58fc 	eor.w	r8, r8, ip, ror #23
+ 844:	ea02 5233 	and.w	r2, r2, r3, ror #20
+ 848:	ea88 78f8 	eor.w	r8, r8, r8, ror #31
+ 84c:	ea82 7275 	eor.w	r2, r2, r5, ror #29
+ 850:	ea88 5efe 	eor.w	lr, r8, lr, ror #23
+ 854:	407a      	eors	r2, r7
+ 856:	43f7      	mvns	r7, r6
+ 858:	ea07 47fe 	and.w	r7, r7, lr, ror #19
+ 85c:	ea85 5cfc 	eor.w	ip, r5, ip, ror #23
+ 860:	404f      	eors	r7, r1
+ 862:	ea4f 3935 	mov.w	r9, r5, ror #12
+ 866:	f06f 0101 	mvn.w	r1, #1
+ 86a:	f082 0501 	eor.w	r5, r2, #1
+ 86e:	4051      	eors	r1, r2
+ 870:	9a03      	ldr	r2, [sp, #12]
+ 872:	9503      	str	r5, [sp, #12]
+ 874:	ea25 5533 	bic.w	r5, r5, r3, ror #20
+ 878:	4068      	eors	r0, r5
+ 87a:	4001      	ands	r1, r0
+ 87c:	ea81 5133 	eor.w	r1, r1, r3, ror #20
+ 880:	ea89 39fb 	eor.w	r9, r9, fp, ror #15
+ 884:	9b00      	ldr	r3, [sp, #0]
+ 886:	ea84 7478 	eor.w	r4, r4, r8, ror #29
+ 88a:	ea4f 3838 	mov.w	r8, r8, ror #12
+ 88e:	ea88 3afa 	eor.w	sl, r8, sl, ror #15
+ 892:	ea6f 0509 	mvn.w	r5, r9
+ 896:	ea05 5533 	and.w	r5, r5, r3, ror #20
+ 89a:	ea6f 7bfa 	mvn.w	fp, sl, ror #31
+ 89e:	406c      	eors	r4, r5
+ 8a0:	ea27 48fe 	bic.w	r8, r7, lr, ror #19
+ 8a4:	ea0b 4bfc 	and.w	fp, fp, ip, ror #19
+ 8a8:	ea88 0606 	eor.w	r6, r8, r6
+ 8ac:	ea24 5533 	bic.w	r5, r4, r3, ror #20
+ 8b0:	ea8b 0b02 	eor.w	fp, fp, r2
+ 8b4:	f06f 0207 	mvn.w	r2, #7
+ 8b8:	ea85 0909 	eor.w	r9, r5, r9
+ 8bc:	ea8b 0202 	eor.w	r2, fp, r2
+ 8c0:	ea26 0507 	bic.w	r5, r6, r7
+ 8c4:	f08b 0b07 	eor.w	fp, fp, #7
+ 8c8:	9600      	str	r6, [sp, #0]
+ 8ca:	ea85 4efe 	eor.w	lr, r5, lr, ror #19
+ 8ce:	ea84 36f0 	eor.w	r6, r4, r0, ror #15
+ 8d2:	ea2b 48fc 	bic.w	r8, fp, ip, ror #19
+ 8d6:	ea88 78fa 	eor.w	r8, r8, sl, ror #31
+ 8da:	ea86 56fe 	eor.w	r6, r6, lr, ror #23
+ 8de:	ea02 0208 	and.w	r2, r2, r8
+ 8e2:	ea4f 7ab6 	mov.w	sl, r6, ror #30
+ 8e6:	ea82 42fc 	eor.w	r2, r2, ip, ror #19
+ 8ea:	ea8a 7af6 	eor.w	sl, sl, r6, ror #31
+ 8ee:	ea29 0c04 	bic.w	ip, r9, r4
+ 8f2:	ea8a 56b1 	eor.w	r6, sl, r1, ror #22
+ 8f6:	ea8b 55b1 	eor.w	r5, fp, r1, ror #22
+ 8fa:	ea8c 5c33 	eor.w	ip, ip, r3, ror #20
+ 8fe:	ea8b 737a 	eor.w	r3, fp, sl, ror #29
+ 902:	ea4f 3a3a 	mov.w	sl, sl, ror #12
+ 906:	ea85 35b9 	eor.w	r5, r5, r9, ror #14
+ 90a:	ea8a 39b9 	eor.w	r9, sl, r9, ror #14
+ 90e:	f8cd 9008 	str.w	r9, [sp, #8]
+ 912:	9900      	ldr	r1, [sp, #0]
+ 914:	9305      	str	r3, [sp, #20]
+ 916:	ea85 75f5 	eor.w	r5, r5, r5, ror #31
+ 91a:	9b03      	ldr	r3, [sp, #12]
+ 91c:	ea87 59bc 	eor.w	r9, r7, ip, ror #22
+ 920:	ea4f 3b35 	mov.w	fp, r5, ror #12
+ 924:	ea89 39f8 	eor.w	r9, r9, r8, ror #15
+ 928:	ea8b 3bf8 	eor.w	fp, fp, r8, ror #15
+ 92c:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+ 930:	ea83 31f1 	eor.w	r1, r3, r1, ror #15
+ 934:	ea89 5af2 	eor.w	sl, r9, r2, ror #23
+ 938:	ea81 51f2 	eor.w	r1, r1, r2, ror #23
+ 93c:	ea6f 020b 	mvn.w	r2, fp
+ 940:	ea81 71f1 	eor.w	r1, r1, r1, ror #31
+ 944:	ea02 5236 	and.w	r2, r2, r6, ror #20
+ 948:	ea81 5efe 	eor.w	lr, r1, lr, ror #23
+ 94c:	ea85 5cbc 	eor.w	ip, r5, ip, ror #22
+ 950:	ea87 7775 	eor.w	r7, r7, r5, ror #29
+ 954:	ea82 7279 	eor.w	r2, r2, r9, ror #29
+ 958:	ea84 7571 	eor.w	r5, r4, r1, ror #29
+ 95c:	ea4f 3131 	mov.w	r1, r1, ror #12
+ 960:	405a      	eors	r2, r3
+ 962:	ea81 30f0 	eor.w	r0, r1, r0, ror #15
+ 966:	f06f 0103 	mvn.w	r1, #3
+ 96a:	9b00      	ldr	r3, [sp, #0]
+ 96c:	f8cd c010 	str.w	ip, [sp, #16]
+ 970:	f082 0403 	eor.w	r4, r2, #3
+ 974:	4051      	eors	r1, r2
+ 976:	9a02      	ldr	r2, [sp, #8]
+ 978:	9403      	str	r4, [sp, #12]
+ 97a:	ea4f 3939 	mov.w	r9, r9, ror #12
+ 97e:	ea89 38f3 	eor.w	r8, r9, r3, ror #15
+ 982:	43d3      	mvns	r3, r2
+ 984:	ea03 43fe 	and.w	r3, r3, lr, ror #19
+ 988:	405f      	eors	r7, r3
+ 98a:	ea6f 72f0 	mvn.w	r2, r0, ror #31
+ 98e:	9b05      	ldr	r3, [sp, #20]
+ 990:	ea24 5c36 	bic.w	ip, r4, r6, ror #20
+ 994:	ea02 42fa 	and.w	r2, r2, sl, ror #19
+ 998:	ea8c 0b0b 	eor.w	fp, ip, fp
+ 99c:	405a      	eors	r2, r3
+ 99e:	9b04      	ldr	r3, [sp, #16]
+ 9a0:	ea01 010b 	and.w	r1, r1, fp
+ 9a4:	ea6f 0408 	mvn.w	r4, r8
+ 9a8:	ea81 5136 	eor.w	r1, r1, r6, ror #20
+ 9ac:	ea04 5433 	and.w	r4, r4, r3, ror #20
+ 9b0:	9e02      	ldr	r6, [sp, #8]
+ 9b2:	406c      	eors	r4, r5
+ 9b4:	ea27 45fe 	bic.w	r5, r7, lr, ror #19
+ 9b8:	406e      	eors	r6, r5
+ 9ba:	9600      	str	r6, [sp, #0]
+ 9bc:	461d      	mov	r5, r3
+ 9be:	ea24 5933 	bic.w	r9, r4, r3, ror #20
+ 9c2:	9b00      	ldr	r3, [sp, #0]
+ 9c4:	f082 0601 	eor.w	r6, r2, #1
+ 9c8:	ea26 4cfa 	bic.w	ip, r6, sl, ror #19
+ 9cc:	ea23 0307 	bic.w	r3, r3, r7
+ 9d0:	f082 0201 	eor.w	r2, r2, #1
+ 9d4:	ea89 0908 	eor.w	r9, r9, r8
+ 9d8:	ea8c 70f0 	eor.w	r0, ip, r0, ror #31
+ 9dc:	ea83 4efe 	eor.w	lr, r3, lr, ror #19
+ 9e0:	ea84 38fb 	eor.w	r8, r4, fp, ror #15
+ 9e4:	43d2      	mvns	r2, r2
+ 9e6:	ea88 58fe 	eor.w	r8, r8, lr, ror #23
+ 9ea:	4002      	ands	r2, r0
+ 9ec:	ea86 53b1 	eor.w	r3, r6, r1, ror #22
+ 9f0:	ea82 42fa 	eor.w	r2, r2, sl, ror #19
+ 9f4:	ea4f 7ab8 	mov.w	sl, r8, ror #30
+ 9f8:	ea8a 78f8 	eor.w	r8, sl, r8, ror #31
+ 9fc:	ea29 0c04 	bic.w	ip, r9, r4
+ a00:	ea83 33b9 	eor.w	r3, r3, r9, ror #14
+ a04:	ea88 51b1 	eor.w	r1, r8, r1, ror #22
+ a08:	ea83 73f3 	eor.w	r3, r3, r3, ror #31
+ a0c:	ea8c 5c35 	eor.w	ip, ip, r5, ror #20
+ a10:	ea86 7578 	eor.w	r5, r6, r8, ror #29
+ a14:	ea4f 3838 	mov.w	r8, r8, ror #12
+ a18:	ea88 3ab9 	eor.w	sl, r8, r9, ror #14
+ a1c:	ea87 56bc 	eor.w	r6, r7, ip, ror #22
+ a20:	ea4f 3833 	mov.w	r8, r3, ror #12
+ a24:	9504      	str	r5, [sp, #16]
+ a26:	ea88 38f0 	eor.w	r8, r8, r0, ror #15
+ a2a:	9d03      	ldr	r5, [sp, #12]
+ a2c:	ea86 30f0 	eor.w	r0, r6, r0, ror #15
+ a30:	9e00      	ldr	r6, [sp, #0]
+ a32:	ea83 5cbc 	eor.w	ip, r3, ip, ror #22
+ a36:	ea85 39f6 	eor.w	r9, r5, r6, ror #15
+ a3a:	ea87 7773 	eor.w	r7, r7, r3, ror #29
+ a3e:	ea6f 0308 	mvn.w	r3, r8
+ a42:	ea80 70f0 	eor.w	r0, r0, r0, ror #31
+ a46:	ea89 59f2 	eor.w	r9, r9, r2, ror #23
+ a4a:	ea03 5331 	and.w	r3, r3, r1, ror #20
+ a4e:	ea80 52f2 	eor.w	r2, r0, r2, ror #23
+ a52:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+ a56:	ea83 7370 	eor.w	r3, r3, r0, ror #29
+ a5a:	ea4f 3030 	mov.w	r0, r0, ror #12
+ a5e:	ea89 5efe 	eor.w	lr, r9, lr, ror #23
+ a62:	406b      	eors	r3, r5
+ a64:	ea84 7479 	eor.w	r4, r4, r9, ror #29
+ a68:	ea80 35f6 	eor.w	r5, r0, r6, ror #15
+ a6c:	ea4f 3939 	mov.w	r9, r9, ror #12
+ a70:	ea6f 000a 	mvn.w	r0, sl
+ a74:	f8cd c008 	str.w	ip, [sp, #8]
+ a78:	ea00 40fe 	and.w	r0, r0, lr, ror #19
+ a7c:	ea89 3cfb 	eor.w	ip, r9, fp, ror #15
+ a80:	4047      	eors	r7, r0
+ a82:	ea6f 76fc 	mvn.w	r6, ip, ror #31
+ a86:	9804      	ldr	r0, [sp, #16]
+ a88:	f083 0901 	eor.w	r9, r3, #1
+ a8c:	ea06 46f2 	and.w	r6, r6, r2, ror #19
+ a90:	4046      	eors	r6, r0
+ a92:	f083 0301 	eor.w	r3, r3, #1
+ a96:	ea29 5031 	bic.w	r0, r9, r1, ror #20
+ a9a:	ea80 0808 	eor.w	r8, r0, r8
+ a9e:	43db      	mvns	r3, r3
+ aa0:	9802      	ldr	r0, [sp, #8]
+ aa2:	f8cd 9000 	str.w	r9, [sp]
+ aa6:	ea03 0308 	and.w	r3, r3, r8
+ aaa:	ea83 5331 	eor.w	r3, r3, r1, ror #20
+ aae:	f06f 0b06 	mvn.w	fp, #6
+ ab2:	43e9      	mvns	r1, r5
+ ab4:	ea27 49fe 	bic.w	r9, r7, lr, ror #19
+ ab8:	ea01 5130 	and.w	r1, r1, r0, ror #20
+ abc:	ea86 0b0b 	eor.w	fp, r6, fp
+ ac0:	f086 0606 	eor.w	r6, r6, #6
+ ac4:	404c      	eors	r4, r1
+ ac6:	ea89 010a 	eor.w	r1, r9, sl
+ aca:	ea26 49f2 	bic.w	r9, r6, r2, ror #19
+ ace:	ea89 79fc 	eor.w	r9, r9, ip, ror #31
+ ad2:	ea24 5a30 	bic.w	sl, r4, r0, ror #20
+ ad6:	ea0b 0b09 	and.w	fp, fp, r9
+ ada:	ea21 0007 	bic.w	r0, r1, r7
+ ade:	ea8a 0a05 	eor.w	sl, sl, r5
+ ae2:	ea80 4efe 	eor.w	lr, r0, lr, ror #19
+ ae6:	ea8b 4bf2 	eor.w	fp, fp, r2, ror #19
+ aea:	ea84 35f8 	eor.w	r5, r4, r8, ror #15
+ aee:	9a02      	ldr	r2, [sp, #8]
+ af0:	ea85 55fe 	eor.w	r5, r5, lr, ror #23
+ af4:	ea2a 0c04 	bic.w	ip, sl, r4
+ af8:	ea86 50b3 	eor.w	r0, r6, r3, ror #22
+ afc:	ea8c 5c32 	eor.w	ip, ip, r2, ror #20
+ b00:	ea4f 72b5 	mov.w	r2, r5, ror #30
+ b04:	ea82 75f5 	eor.w	r5, r2, r5, ror #31
+ b08:	ea80 30ba 	eor.w	r0, r0, sl, ror #14
+ b0c:	ea80 70f0 	eor.w	r0, r0, r0, ror #31
+ b10:	ea86 7275 	eor.w	r2, r6, r5, ror #29
+ b14:	9202      	str	r2, [sp, #8]
+ b16:	ea4f 3630 	mov.w	r6, r0, ror #12
+ b1a:	ea87 52bc 	eor.w	r2, r7, ip, ror #22
+ b1e:	ea80 5cbc 	eor.w	ip, r0, ip, ror #22
+ b22:	ea87 7770 	eor.w	r7, r7, r0, ror #29
+ b26:	9800      	ldr	r0, [sp, #0]
+ b28:	ea80 30f1 	eor.w	r0, r0, r1, ror #15
+ b2c:	ea86 36f9 	eor.w	r6, r6, r9, ror #15
+ b30:	ea80 50fb 	eor.w	r0, r0, fp, ror #23
+ b34:	ea85 53b3 	eor.w	r3, r5, r3, ror #22
+ b38:	ea80 70f0 	eor.w	r0, r0, r0, ror #31
+ b3c:	ea82 39f9 	eor.w	r9, r2, r9, ror #15
+ b40:	ea4f 3535 	mov.w	r5, r5, ror #12
+ b44:	43f2      	mvns	r2, r6
+ b46:	ea85 35ba 	eor.w	r5, r5, sl, ror #14
+ b4a:	ea80 5efe 	eor.w	lr, r0, lr, ror #23
+ b4e:	ea84 7a70 	eor.w	sl, r4, r0, ror #29
+ b52:	ea89 79f9 	eor.w	r9, r9, r9, ror #31
+ b56:	ea4f 3030 	mov.w	r0, r0, ror #12
+ b5a:	ea02 5233 	and.w	r2, r2, r3, ror #20
+ b5e:	ea89 5bfb 	eor.w	fp, r9, fp, ror #23
+ b62:	ea80 38f8 	eor.w	r8, r0, r8, ror #15
+ b66:	ea82 7279 	eor.w	r2, r2, r9, ror #29
+ b6a:	ea4f 3939 	mov.w	r9, r9, ror #12
+ b6e:	9800      	ldr	r0, [sp, #0]
+ b70:	9c02      	ldr	r4, [sp, #8]
+ b72:	ea89 39f1 	eor.w	r9, r9, r1, ror #15
+ b76:	ea6f 71f8 	mvn.w	r1, r8, ror #31
+ b7a:	ea01 41fb 	and.w	r1, r1, fp, ror #19
+ b7e:	4061      	eors	r1, r4
+ b80:	4042      	eors	r2, r0
+ b82:	43ec      	mvns	r4, r5
+ b84:	f06f 0002 	mvn.w	r0, #2
+ b88:	ea04 44fe 	and.w	r4, r4, lr, ror #19
+ b8c:	4050      	eors	r0, r2
+ b8e:	f082 0202 	eor.w	r2, r2, #2
+ b92:	4067      	eors	r7, r4
+ b94:	ea22 5433 	bic.w	r4, r2, r3, ror #20
+ b98:	4066      	eors	r6, r4
+ b9a:	ea6f 0409 	mvn.w	r4, r9
+ b9e:	ea04 543c 	and.w	r4, r4, ip, ror #20
+ ba2:	ea84 040a 	eor.w	r4, r4, sl
+ ba6:	4030      	ands	r0, r6
+ ba8:	f081 0a01 	eor.w	sl, r1, #1
+ bac:	9200      	str	r2, [sp, #0]
+ bae:	ea80 5333 	eor.w	r3, r0, r3, ror #20
+ bb2:	f06f 0201 	mvn.w	r2, #1
+ bb6:	ea2a 40fb 	bic.w	r0, sl, fp, ror #19
+ bba:	ea80 70f8 	eor.w	r0, r0, r8, ror #31
+ bbe:	404a      	eors	r2, r1
+ bc0:	ea27 41fe 	bic.w	r1, r7, lr, ror #19
+ bc4:	4069      	eors	r1, r5
+ bc6:	ea02 0500 	and.w	r5, r2, r0
+ bca:	ea24 523c 	bic.w	r2, r4, ip, ror #20
+ bce:	ea82 0909 	eor.w	r9, r2, r9
+ bd2:	ea21 0207 	bic.w	r2, r1, r7
+ bd6:	ea82 4efe 	eor.w	lr, r2, lr, ror #19
+ bda:	ea29 0204 	bic.w	r2, r9, r4
+ bde:	ea82 5c3c 	eor.w	ip, r2, ip, ror #20
+ be2:	9a00      	ldr	r2, [sp, #0]
+ be4:	ea85 45fb 	eor.w	r5, r5, fp, ror #19
+ be8:	ea82 32f1 	eor.w	r2, r2, r1, ror #15
+ bec:	ea82 52f5 	eor.w	r2, r2, r5, ror #23
+ bf0:	ea82 72f2 	eor.w	r2, r2, r2, ror #31
+ bf4:	ea84 3bf6 	eor.w	fp, r4, r6, ror #15
+ bf8:	ea8b 5bfe 	eor.w	fp, fp, lr, ror #23
+ bfc:	ea84 7472 	eor.w	r4, r4, r2, ror #29
+ c00:	ea82 5efe 	eor.w	lr, r2, lr, ror #23
+ c04:	ea8a 58b3 	eor.w	r8, sl, r3, ror #22
+ c08:	9403      	str	r4, [sp, #12]
+ c0a:	ea4f 3432 	mov.w	r4, r2, ror #12
+ c0e:	ea4f 72bb 	mov.w	r2, fp, ror #30
+ c12:	ea82 7bfb 	eor.w	fp, r2, fp, ror #31
+ c16:	ea88 38b9 	eor.w	r8, r8, r9, ror #14
+ c1a:	ea88 78f8 	eor.w	r8, r8, r8, ror #31
+ c1e:	ea84 34f6 	eor.w	r4, r4, r6, ror #15
+ c22:	ea8a 767b 	eor.w	r6, sl, fp, ror #29
+ c26:	ea87 5abc 	eor.w	sl, r7, ip, ror #22
+ c2a:	9402      	str	r4, [sp, #8]
+ c2c:	ea88 5cbc 	eor.w	ip, r8, ip, ror #22
+ c30:	ea87 7478 	eor.w	r4, r7, r8, ror #29
+ c34:	ea8a 3af0 	eor.w	sl, sl, r0, ror #15
+ c38:	ea4f 3838 	mov.w	r8, r8, ror #12
+ c3c:	ea8b 53b3 	eor.w	r3, fp, r3, ror #22
+ c40:	ea88 32f0 	eor.w	r2, r8, r0, ror #15
+ c44:	ea8a 7afa 	eor.w	sl, sl, sl, ror #31
+ c48:	ea4f 3b3b 	mov.w	fp, fp, ror #12
+ c4c:	ea8b 39b9 	eor.w	r9, fp, r9, ror #14
+ c50:	ea8a 5bf5 	eor.w	fp, sl, r5, ror #23
+ c54:	43d5      	mvns	r5, r2
+ c56:	9800      	ldr	r0, [sp, #0]
+ c58:	ea05 5533 	and.w	r5, r5, r3, ror #20
+ c5c:	ea85 757a 	eor.w	r5, r5, sl, ror #29
+ c60:	4045      	eors	r5, r0
+ c62:	f06f 0001 	mvn.w	r0, #1
+ c66:	4068      	eors	r0, r5
+ c68:	f085 0501 	eor.w	r5, r5, #1
+ c6c:	9500      	str	r5, [sp, #0]
+ c6e:	9f02      	ldr	r7, [sp, #8]
+ c70:	ea4f 3a3a 	mov.w	sl, sl, ror #12
+ c74:	ea8a 3af1 	eor.w	sl, sl, r1, ror #15
+ c78:	ea6f 71f7 	mvn.w	r1, r7, ror #31
+ c7c:	ea6f 0709 	mvn.w	r7, r9
+ c80:	ea01 41fb 	and.w	r1, r1, fp, ror #19
+ c84:	ea07 47fe 	and.w	r7, r7, lr, ror #19
+ c88:	4067      	eors	r7, r4
+ c8a:	4071      	eors	r1, r6
+ c8c:	9c03      	ldr	r4, [sp, #12]
+ c8e:	ea6f 060a 	mvn.w	r6, sl
+ c92:	ea06 563c 	and.w	r6, r6, ip, ror #20
+ c96:	4066      	eors	r6, r4
+ c98:	9c00      	ldr	r4, [sp, #0]
+ c9a:	ea24 5833 	bic.w	r8, r4, r3, ror #20
+ c9e:	ea88 0802 	eor.w	r8, r8, r2
+ ca2:	ea00 0008 	and.w	r0, r0, r8
+ ca6:	f06f 0504 	mvn.w	r5, #4
+ caa:	ea80 5033 	eor.w	r0, r0, r3, ror #20
+ cae:	404d      	eors	r5, r1
+ cb0:	9b02      	ldr	r3, [sp, #8]
+ cb2:	9a00      	ldr	r2, [sp, #0]
+ cb4:	f081 0104 	eor.w	r1, r1, #4
+ cb8:	ea21 44fb 	bic.w	r4, r1, fp, ror #19
+ cbc:	ea84 74f3 	eor.w	r4, r4, r3, ror #31
+ cc0:	ea27 43fe 	bic.w	r3, r7, lr, ror #19
+ cc4:	ea83 0909 	eor.w	r9, r3, r9
+ cc8:	ea26 533c 	bic.w	r3, r6, ip, ror #20
+ ccc:	ea83 0a0a 	eor.w	sl, r3, sl
+ cd0:	4025      	ands	r5, r4
+ cd2:	ea29 0307 	bic.w	r3, r9, r7
+ cd6:	ea85 45fb 	eor.w	r5, r5, fp, ror #19
+ cda:	ea83 4efe 	eor.w	lr, r3, lr, ror #19
+ cde:	ea82 32f9 	eor.w	r2, r2, r9, ror #15
+ ce2:	ea2a 0306 	bic.w	r3, sl, r6
+ ce6:	ea83 5c3c 	eor.w	ip, r3, ip, ror #20
+ cea:	ea82 52f5 	eor.w	r2, r2, r5, ror #23
+ cee:	ea81 53b0 	eor.w	r3, r1, r0, ror #22
+ cf2:	ea86 3bf8 	eor.w	fp, r6, r8, ror #15
+ cf6:	ea82 72f2 	eor.w	r2, r2, r2, ror #31
+ cfa:	ea83 33ba 	eor.w	r3, r3, sl, ror #14
+ cfe:	ea8b 5bfe 	eor.w	fp, fp, lr, ror #23
+ d02:	ea83 73f3 	eor.w	r3, r3, r3, ror #31
+ d06:	ea82 5efe 	eor.w	lr, r2, lr, ror #23
+ d0a:	ea86 7672 	eor.w	r6, r6, r2, ror #29
+ d0e:	ea4f 3232 	mov.w	r2, r2, ror #12
+ d12:	ea82 32f8 	eor.w	r2, r2, r8, ror #15
+ d16:	ea87 58bc 	eor.w	r8, r7, ip, ror #22
+ d1a:	ea83 5cbc 	eor.w	ip, r3, ip, ror #22
+ d1e:	ea87 7773 	eor.w	r7, r7, r3, ror #29
+ d22:	ea4f 3333 	mov.w	r3, r3, ror #12
+ d26:	ea83 33f4 	eor.w	r3, r3, r4, ror #15
+ d2a:	ea88 38f4 	eor.w	r8, r8, r4, ror #15
+ d2e:	ea4f 74bb 	mov.w	r4, fp, ror #30
+ d32:	ea84 74fb 	eor.w	r4, r4, fp, ror #31
+ d36:	ea88 78f8 	eor.w	r8, r8, r8, ror #31
+ d3a:	ea84 50b0 	eor.w	r0, r4, r0, ror #22
+ d3e:	ea81 7174 	eor.w	r1, r1, r4, ror #29
+ d42:	ea4f 3434 	mov.w	r4, r4, ror #12
+ d46:	ea84 3aba 	eor.w	sl, r4, sl, ror #14
+ d4a:	ea4f 3438 	mov.w	r4, r8, ror #12
+ d4e:	ea88 55f5 	eor.w	r5, r8, r5, ror #23
+ d52:	ea84 39f9 	eor.w	r9, r4, r9, ror #15
+ d56:	ea6f 74f2 	mvn.w	r4, r2, ror #31
+ d5a:	ea04 44f5 	and.w	r4, r4, r5, ror #19
+ d5e:	4061      	eors	r1, r4
+ d60:	43dc      	mvns	r4, r3
+ d62:	ea04 5430 	and.w	r4, r4, r0, ror #20
+ d66:	ea84 7478 	eor.w	r4, r4, r8, ror #29
+ d6a:	ea6f 080a 	mvn.w	r8, sl
+ d6e:	469b      	mov	fp, r3
+ d70:	ea08 48fe 	and.w	r8, r8, lr, ror #19
+ d74:	9b00      	ldr	r3, [sp, #0]
+ d76:	ea88 0707 	eor.w	r7, r8, r7
+ d7a:	ea6f 0809 	mvn.w	r8, r9
+ d7e:	405c      	eors	r4, r3
+ d80:	ea08 583c 	and.w	r8, r8, ip, ror #20
+ d84:	9b01      	ldr	r3, [sp, #4]
+ d86:	ea88 0606 	eor.w	r6, r8, r6
+ d8a:	f081 0801 	eor.w	r8, r1, #1
+ d8e:	f8c3 8000 	str.w	r8, [r3]
+ d92:	4641      	mov	r1, r8
+ d94:	ea28 48f5 	bic.w	r8, r8, r5, ror #19
+ d98:	ea88 72f2 	eor.w	r2, r8, r2, ror #31
+ d9c:	43c9      	mvns	r1, r1
+ d9e:	611a      	str	r2, [r3, #16]
+ da0:	4011      	ands	r1, r2
+ da2:	ea27 42fe 	bic.w	r2, r7, lr, ror #19
+ da6:	ea82 020a 	eor.w	r2, r2, sl
+ daa:	605f      	str	r7, [r3, #4]
+ dac:	ea22 0707 	bic.w	r7, r2, r7
+ db0:	ea81 45f5 	eor.w	r5, r1, r5, ror #19
+ db4:	ea87 47fe 	eor.w	r7, r7, lr, ror #19
+ db8:	609c      	str	r4, [r3, #8]
+ dba:	60de      	str	r6, [r3, #12]
+ dbc:	615a      	str	r2, [r3, #20]
+ dbe:	4619      	mov	r1, r3
+ dc0:	621d      	str	r5, [r3, #32]
+ dc2:	625f      	str	r7, [r3, #36]	; 0x24
+ dc4:	ea24 5230 	bic.w	r2, r4, r0, ror #20
+ dc8:	465b      	mov	r3, fp
+ dca:	4053      	eors	r3, r2
+ dcc:	ea23 0404 	bic.w	r4, r3, r4
+ dd0:	618b      	str	r3, [r1, #24]
+ dd2:	ea26 533c 	bic.w	r3, r6, ip, ror #20
+ dd6:	ea83 0309 	eor.w	r3, r3, r9
+ dda:	ea23 0606 	bic.w	r6, r3, r6
+ dde:	ea84 5030 	eor.w	r0, r4, r0, ror #20
+ de2:	ea86 563c 	eor.w	r6, r6, ip, ror #20
+ de6:	6288      	str	r0, [r1, #40]	; 0x28
+ de8:	61cb      	str	r3, [r1, #28]
+ dea:	62ce      	str	r6, [r1, #44]	; 0x2c
+ dec:	b007      	add	sp, #28
+ dee:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+ df2:	bf00      	nop
+
+00000df4 <print_state_ref_layout>:
+ df4:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+ df8:	2600      	movs	r6, #0
+ dfa:	b0be      	sub	sp, #248	; 0xf8
+ dfc:	460c      	mov	r4, r1
+ dfe:	222c      	movs	r2, #44	; 0x2c
+ e00:	4631      	mov	r1, r6
+ e02:	4605      	mov	r5, r0
+ e04:	a801      	add	r0, sp, #4
+ e06:	9600      	str	r6, [sp, #0]
+ e08:	2701      	movs	r7, #1
+ e0a:	f7ff fffe 	bl	0 <memset>
+ e0e:	46b6      	mov	lr, r6
+ e10:	ea4f 064e 	mov.w	r6, lr, lsl #1
+ e14:	2200      	movs	r2, #0
+ e16:	eb06 1162 	add.w	r1, r6, r2, asr #5
+ e1a:	f002 0001 	and.w	r0, r2, #1
+ e1e:	f854 1021 	ldr.w	r1, [r4, r1, lsl #2]
+ e22:	f002 0c1f 	and.w	ip, r2, #31
+ e26:	1053      	asrs	r3, r2, #1
+ e28:	4470      	add	r0, lr
+ e2a:	fa21 fc0c 	lsr.w	ip, r1, ip
+ e2e:	eb03 1380 	add.w	r3, r3, r0, lsl #6
+ e32:	f01c 0f01 	tst.w	ip, #1
+ e36:	a83e      	add	r0, sp, #248	; 0xf8
+ e38:	eb00 00e3 	add.w	r0, r0, r3, asr #3
+ e3c:	f102 0201 	add.w	r2, r2, #1
+ e40:	f003 0307 	and.w	r3, r3, #7
+ e44:	d006      	beq.n	e54 <print_state_ref_layout+0x60>
+ e46:	f810 1cf8 	ldrb.w	r1, [r0, #-248]
+ e4a:	fa07 f303 	lsl.w	r3, r7, r3
+ e4e:	430b      	orrs	r3, r1
+ e50:	f800 3cf8 	strb.w	r3, [r0, #-248]
+ e54:	2a80      	cmp	r2, #128	; 0x80
+ e56:	d1de      	bne.n	e16 <print_state_ref_layout+0x22>
+ e58:	f10e 0e02 	add.w	lr, lr, #2
+ e5c:	f1be 0f06 	cmp.w	lr, #6
+ e60:	d1d6      	bne.n	e10 <print_state_ref_layout+0x1c>
+ e62:	4628      	mov	r0, r5
+ e64:	f7ff fffe 	bl	0 <send_USART_str>
+ e68:	f89d 2000 	ldrb.w	r2, [sp]
+ e6c:	490f      	ldr	r1, [pc, #60]	; (eac <print_state_ref_layout+0xb8>)
+ e6e:	4e0f      	ldr	r6, [pc, #60]	; (eac <print_state_ref_layout+0xb8>)
+ e70:	a80c      	add	r0, sp, #48	; 0x30
+ e72:	f7ff fffe 	bl	0 <sprintf>
+ e76:	466d      	mov	r5, sp
+ e78:	f10d 082f 	add.w	r8, sp, #47	; 0x2f
+ e7c:	f10d 0432 	add.w	r4, sp, #50	; 0x32
+ e80:	2720      	movs	r7, #32
+ e82:	4620      	mov	r0, r4
+ e84:	f815 2f01 	ldrb.w	r2, [r5, #1]!
+ e88:	f800 7b01 	strb.w	r7, [r0], #1
+ e8c:	4631      	mov	r1, r6
+ e8e:	f7ff fffe 	bl	0 <sprintf>
+ e92:	4545      	cmp	r5, r8
+ e94:	4623      	mov	r3, r4
+ e96:	f104 0403 	add.w	r4, r4, #3
+ e9a:	d1f2      	bne.n	e82 <print_state_ref_layout+0x8e>
+ e9c:	2200      	movs	r2, #0
+ e9e:	a80c      	add	r0, sp, #48	; 0x30
+ ea0:	70da      	strb	r2, [r3, #3]
+ ea2:	f7ff fffe 	bl	0 <send_USART_str>
+ ea6:	b03e      	add	sp, #248	; 0xf8
+ ea8:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+ eac:	00000000 	.word	0x00000000
+
+00000eb0 <print_text>:
+ eb0:	b5f0      	push	{r4, r5, r6, r7, lr}
+ eb2:	4616      	mov	r6, r2
+ eb4:	b089      	sub	sp, #36	; 0x24
+ eb6:	460d      	mov	r5, r1
+ eb8:	f7ff fffe 	bl	0 <send_USART_str>
+ ebc:	2e00      	cmp	r6, #0
+ ebe:	dd0f      	ble.n	ee0 <print_text+0x30>
+ ec0:	4f0a      	ldr	r7, [pc, #40]	; (eec <print_text+0x3c>)
+ ec2:	3d04      	subs	r5, #4
+ ec4:	2400      	movs	r4, #0
+ ec6:	f855 3f04 	ldr.w	r3, [r5, #4]!
+ eca:	463a      	mov	r2, r7
+ ecc:	2120      	movs	r1, #32
+ ece:	4668      	mov	r0, sp
+ ed0:	f7ff fffe 	bl	0 <snprintf>
+ ed4:	3401      	adds	r4, #1
+ ed6:	4668      	mov	r0, sp
+ ed8:	f7ff fffe 	bl	0 <send_USART_str>
+ edc:	42a6      	cmp	r6, r4
+ ede:	d1f2      	bne.n	ec6 <print_text+0x16>
+ ee0:	4803      	ldr	r0, [pc, #12]	; (ef0 <print_text+0x40>)
+ ee2:	f7ff fffe 	bl	0 <send_USART_str>
+ ee6:	b009      	add	sp, #36	; 0x24
+ ee8:	bdf0      	pop	{r4, r5, r6, r7, pc}
+ eea:	bf00      	nop
+ eec:	00000008 	.word	0x00000008
+ ef0:	00000010 	.word	0x00000010
+
+Disassembly of section .text.startup:
+
+00000000 <main>:
+   0:	b570      	push	{r4, r5, r6, lr}
+   2:	b0b4      	sub	sp, #208	; 0xd0
+   4:	f7ff fffe 	bl	0 <clock_setup>
+   8:	f7ff fffe 	bl	0 <gpio_setup>
+   c:	f44f 30e1 	mov.w	r0, #115200	; 0x1c200
+  10:	f7ff fffe 	bl	0 <usart_setup>
+  14:	f7ff fffe 	bl	0 <dwt_enable_cycle_counter>
+  18:	f04f 21e0 	mov.w	r1, #3758153728	; 0xe000e000
+  1c:	4b3e      	ldr	r3, [pc, #248]	; (118 <main+0x118>)
+  1e:	f8d1 2dfc 	ldr.w	r2, [r1, #3580]	; 0xdfc
+  22:	2600      	movs	r6, #0
+  24:	f042 7280 	orr.w	r2, r2, #16777216	; 0x1000000
+  28:	f8c1 2dfc 	str.w	r2, [r1, #3580]	; 0xdfc
+  2c:	605e      	str	r6, [r3, #4]
+  2e:	681a      	ldr	r2, [r3, #0]
+  30:	a12d      	add	r1, pc, #180	; (adr r1, e8 <main+0xe8>)
+  32:	e9d1 0100 	ldrd	r0, r1, [r1]
+  36:	f042 0201 	orr.w	r2, r2, #1
+  3a:	601a      	str	r2, [r3, #0]
+  3c:	a32c      	add	r3, pc, #176	; (adr r3, f0 <main+0xf0>)
+  3e:	e9d3 2300 	ldrd	r2, r3, [r3]
+  42:	e9cd 0100 	strd	r0, r1, [sp]
+  46:	a12c      	add	r1, pc, #176	; (adr r1, f8 <main+0xf8>)
+  48:	e9d1 0100 	ldrd	r0, r1, [r1]
+  4c:	e9cd 2304 	strd	r2, r3, [sp, #16]
+  50:	a32b      	add	r3, pc, #172	; (adr r3, 100 <main+0x100>)
+  52:	e9d3 2300 	ldrd	r2, r3, [r3]
+  56:	e9cd 0102 	strd	r0, r1, [sp, #8]
+  5a:	a12b      	add	r1, pc, #172	; (adr r1, 108 <main+0x108>)
+  5c:	e9d1 0100 	ldrd	r0, r1, [r1]
+  60:	e9cd 2308 	strd	r2, r3, [sp, #32]
+  64:	a32a      	add	r3, pc, #168	; (adr r3, 110 <main+0x110>)
+  66:	e9d3 2300 	ldrd	r2, r3, [r3]
+  6a:	e9cd 0106 	strd	r0, r1, [sp, #24]
+  6e:	e9cd 230a 	strd	r2, r3, [sp, #40]	; 0x28
+  72:	4b2a      	ldr	r3, [pc, #168]	; (11c <main+0x11c>)
+  74:	f10d 0c34 	add.w	ip, sp, #52	; 0x34
+  78:	466d      	mov	r5, sp
+  7a:	ac19      	add	r4, sp, #100	; 0x64
+  7c:	f003 0301 	and.w	r3, r3, #1
+  80:	e9cc 6602 	strd	r6, r6, [ip, #8]
+  84:	e9cc 3600 	strd	r3, r6, [ip]
+  88:	2201      	movs	r2, #1
+  8a:	1153      	asrs	r3, r2, #5
+  8c:	f002 0003 	and.w	r0, r2, #3
+  90:	f855 3023 	ldr.w	r3, [r5, r3, lsl #2]
+  94:	f002 011f 	and.w	r1, r2, #31
+  98:	40cb      	lsrs	r3, r1
+  9a:	ea4f 0ea2 	mov.w	lr, r2, asr #2
+  9e:	f85c 1020 	ldr.w	r1, [ip, r0, lsl #2]
+  a2:	f003 0301 	and.w	r3, r3, #1
+  a6:	fa03 f30e 	lsl.w	r3, r3, lr
+  aa:	3201      	adds	r2, #1
+  ac:	430b      	orrs	r3, r1
+  ae:	2a80      	cmp	r2, #128	; 0x80
+  b0:	f84c 3020 	str.w	r3, [ip, r0, lsl #2]
+  b4:	d1e9      	bne.n	8a <main+0x8a>
+  b6:	f10c 0c10 	add.w	ip, ip, #16
+  ba:	4564      	cmp	r4, ip
+  bc:	d002      	beq.n	c4 <main+0xc4>
+  be:	f855 3f10 	ldr.w	r3, [r5, #16]!
+  c2:	e7db      	b.n	7c <main+0x7c>
+  c4:	4d14      	ldr	r5, [pc, #80]	; (118 <main+0x118>)
+  c6:	a80d      	add	r0, sp, #52	; 0x34
+  c8:	686e      	ldr	r6, [r5, #4]
+  ca:	f7ff fffe 	bl	1a4 <Zero_plain_Permute_12rounds>
+  ce:	686a      	ldr	r2, [r5, #4]
+  d0:	4913      	ldr	r1, [pc, #76]	; (120 <main+0x120>)
+  d2:	1b92      	subs	r2, r2, r6
+  d4:	4620      	mov	r0, r4
+  d6:	f7ff fffe 	bl	0 <sprintf>
+  da:	4620      	mov	r0, r4
+  dc:	f7ff fffe 	bl	0 <send_USART_str>
+  e0:	e7fe      	b.n	e0 <main+0xe0>
+  e2:	bf00      	nop
+  e4:	f3af 8000 	nop.w
+  e8:	13121110 	.word	0x13121110
+  ec:	17161514 	.word	0x17161514
+  f0:	23222120 	.word	0x23222120
+  f4:	27262524 	.word	0x27262524
+  f8:	1b1a1918 	.word	0x1b1a1918
+  fc:	1f1e1d1c 	.word	0x1f1e1d1c
+ 100:	33323130 	.word	0x33323130
+ 104:	37363534 	.word	0x37363534
+ 108:	2b2a2928 	.word	0x2b2a2928
+ 10c:	2f2e2d2c 	.word	0x2f2e2d2c
+ 110:	3b3a3938 	.word	0x3b3a3938
+ 114:	3f3e3d3c 	.word	0x3f3e3d3c
+ 118:	e0001000 	.word	0xe0001000
+ 11c:	13121110 	.word	0x13121110
+ 120:	00000014 	.word	0x00000014
