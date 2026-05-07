@@ -1,0 +1,6 @@
+[submodule "Xoodoo-generic32/libopencm3"]
+	path = Xoodoo-generic32/libopencm3
+	url = https://github.com/libopencm3/libopencm3.git
+[submodule "zero_base_implementation/libopencm3"]
+	path = zero_base_implementation/libopencm3
+	url = https://github.com/libopencm3/libopencm3.git
