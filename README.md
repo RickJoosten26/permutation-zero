@@ -12,6 +12,9 @@ Ensure you have the following tools installed on your system:
 
 ## Building and Monitoring
 
+
 Simply call `make` in either zero_base_implementation or Xoodoo-generic32. This will automatically build the libopencm3 submodule before building the permutation. The created .bin file can be flashed on the STM32 board by using `st-flash write Zero-plain.bin 0x8000000` or `st-flash write Xoodoo-plain.bin 0x8000000`.
 
 To view the serial output of the board, you should connect a USB-to-serial adapter. Assuming this mounts to `/dev/ttyUSB0`, you can open the monitor at a baud rate of 115200 by using `sudo screen /dev/ttyUSB0 115200`
+
+Update the APP_NAME in the Makefile to the implementation you want to benchmark (e.g. Zero-plain-OPTIMIZED)

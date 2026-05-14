@@ -1,4 +1,4 @@
-APP_NAME = Zero-plain
+APP_NAME = Zero-plain-OPTIMIZED
 APP_SRC = $(APP_NAME).c
 APP_OBJ = $(APP_NAME).o
 APP_BIN = $(APP_NAME).bin

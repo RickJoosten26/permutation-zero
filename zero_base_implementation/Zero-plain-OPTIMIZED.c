@@ -1,6 +1,6 @@
 /*
 
-Plain Zero implementation without making use of bit-interleaving yet.
+Plain Zero implementation (OPTIMIZED)
 
 */
 
@@ -345,16 +345,6 @@ void print_state_ref_layout(const char* title, const Zero_plain_state *state)
     send_USART_str((unsigned char*)buf);
 }
 
-void print_text(const char* title, uint32_t* text, int length) {
-    char buf[32];
-    send_USART_str((unsigned char*)title);
-    for(int i=0;i<length;i++){
-        snprintf(buf, sizeof(buf), "%08x ", (unsigned int)text[i]);
-        send_USART_str((unsigned char*)buf);
-    }
-    send_USART_str((unsigned char*)"\n");
-}
-
 /*
    For j ∈ {0, ..., 31} and i ∈ {0, 1, 2, 3}
     w_i[j] = r[4j + i]
@@ -400,61 +390,6 @@ static inline void bit_deinterleave_state(const uint32_t input_words[12], Zero_p
     }
 }
 
-void test_state_after_every_function_one_round() {
-    send_USART_str((unsigned char*)"\nTesting state after every function in one round\n");
-
-    Zero_plain_state ref_state;
-    Zero_plain_state bit_interleaved_state;
-    Zero_plain_state *state = &bit_interleaved_state; 
-
-    uint8_t test_input[48] = {
-        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-        0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-        0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    };
-    
-    Zero_plain_initialize(&ref_state);
-    Zero_plain_OverwriteBytes(&ref_state, test_input, 0, 48);
-    bit_interleave_state(&ref_state, bit_interleaved_state.A);
-
-    print_state_ref_layout("Initial:     ", &ref_state);
-    print_state_ref_layout("Bit interleaved state:   ", &bit_interleaved_state);
-
-    DeclareVars;
-
-    State2Vars;
-    Rho_east();
-    Vars2State;
-    bit_deinterleave_state(bit_interleaved_state.A, &ref_state);
-    print_state_ref_layout("After Rho_E: ", &ref_state);
-
-    State2Vars;
-    Theta();
-    Vars2State;
-    bit_deinterleave_state(bit_interleaved_state.A, &ref_state);
-    print_state_ref_layout("After Theta: ", &ref_state);
-
-    State2Vars;
-    Rho_west();
-    Vars2State;
-    bit_deinterleave_state(bit_interleaved_state.A, &ref_state);
-    print_state_ref_layout("After Rho_W: ", &ref_state);
-
-    State2Vars;
-    Iota(_rc12);
-    Vars2State;
-    bit_deinterleave_state(bit_interleaved_state.A, &ref_state);
-    print_state_ref_layout("After Iota:  ", &ref_state);
-
-    State2Vars;
-    Chi();
-    Vars2State;
-    bit_deinterleave_state(bit_interleaved_state.A, &ref_state);
-    print_state_ref_layout("After Chi:   ", &ref_state);
-}
-
-
-
 int main(void){
 
     clock_setup();
@@ -474,12 +409,6 @@ int main(void){
 
     Zero_plain_initialize(&state);
     Zero_plain_OverwriteWithZeroes(&state, 48);
-    // uint8_t test_input[48] = {
-    //     0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-    //     0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-    //     0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    // };
-    // Zero_plain_OverwriteBytes(&state, test_input, 0, sizeof(test_input));
 
     uint32_t interleaved_words[12];
 
@@ -488,22 +417,15 @@ int main(void){
     Zero_plain_state bit_interleaved_state;
     bit_interleave_state(&state, bit_interleaved_state.A);
     
-    print_state_ref_layout("Interleaved state: ", &bit_interleaved_state);
-
     oldcount = DWT_CYCCNT;
     Zero_plain_Permute_12rounds(&bit_interleaved_state);
-    // Zero_plain_Permute_1round(&bit_interleaved_state);
     cyclecount = DWT_CYCCNT-oldcount;
-
-    print_state_ref_layout("Ciphertext after permuting: " ,&bit_interleaved_state);
 
     bit_deinterleave_state(bit_interleaved_state.A, &state);
     print_state_ref_layout("Deinterleaved ciphertext: ", &state);
 
     sprintf(buffer, "Cyclecount: %d", cyclecount);
     send_USART_str(buffer);
-
-    // test_state_after_every_function_one_round();
 
     while(1);
     

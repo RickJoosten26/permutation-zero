@@ -1,6 +1,6 @@
 /*
 
-Plain Zero implementation without making use of bit-interleaving yet.
+Plain Zero implementation (no ARM Cortex-M4 code, outputs to C standard output)
 
 */
 

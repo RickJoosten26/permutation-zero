@@ -1,6 +1,6 @@
 /*
 
-Plain Zero implementation
+Plain Zero implementation (optimized with all round Iota's written out)
 
 */
 
@@ -421,16 +421,6 @@ void print_state_ref_layout(const char* title, const Zero_plain_state *state)
     }
     *p = '\0';
     send_USART_str((unsigned char*)buf);
-}
-
-void print_text(const char* title, uint32_t* text, int length) {
-    char buf[32];
-    send_USART_str((unsigned char*)title);
-    for(int i=0;i<length;i++){
-        snprintf(buf, sizeof(buf), "%08x ", (unsigned int)text[i]);
-        send_USART_str((unsigned char*)buf);
-    }
-    send_USART_str((unsigned char*)"\n");
 }
 
 /*

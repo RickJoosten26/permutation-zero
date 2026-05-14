@@ -127,35 +127,6 @@ static inline void copy_row4(uint32_t dst[4], const uint32_t src[4])
     dst[3] = src[3];
 }
 
-#define    DeclareVars  uint32_t    a00, a01, a02, a03; \
-                        uint32_t    a10, a11, a12, a13; \
-                        uint32_t    a20, a21, a22, a23; \
-                        uint32_t    v1, v2
-
-#define    State2Vars   a00 = state->A[0+0], a01 = state->A[0+1], a02 = state->A[0+2], a03 = state->A[0+3]; \
-                        a10 = state->A[4+0], a11 = state->A[4+1], a12 = state->A[4+2], a13 = state->A[4+3]; \
-                        a20 = state->A[8+0], a21 = state->A[8+1], a22 = state->A[8+2], a23 = state->A[8+3]
-
-#define    Vars2State   state->A[0+0] = a00, state->A[0+1] = a01, state->A[0+2] = a02, state->A[0+3] = a03; \
-                        state->A[4+0] = a10, state->A[4+1] = a11, state->A[4+2] = a12, state->A[4+3] = a13; \
-                        state->A[8+0] = a20, state->A[8+1] = a21, state->A[8+2] = a22, state->A[8+3] = a23
-
-uint32_t    a00, a01, a02, a03;
-uint32_t    a10, a11, a12, a13;
-uint32_t    a20, a21, a22, a23;
-uint32_t    v1, v2;
-
-void state2Vars(Zero_plain_state *state){
-    a00 = state->A[0+0]; a01 = state->A[0+1]; a02 = state->A[0+2]; a03 = state->A[0+3];
-    a10 = state->A[4+0]; a11 = state->A[4+1]; a12 = state->A[4+2]; a13 = state->A[4+3];
-    a20 = state->A[8+0]; a21 = state->A[8+1]; a22 = state->A[8+2]; a23 = state->A[8+3];
-}
-
-void vars2State(Zero_plain_state *state){
-    state->A[0+0] = a00; state->A[0+1] = a01; state->A[0+2] = a02; state->A[0+3] = a03;
-    state->A[4+0] = a10; state->A[4+1] = a11; state->A[4+2] = a12; state->A[4+3] = a13;
-    state->A[8+0] = a20; state->A[8+1] = a21; state->A[8+2] = a22; state->A[8+3] = a23;
-}
 /*
     Theta
     p ← A0 + A1 + A2
@@ -306,8 +277,6 @@ void Zero_plain_Permute_1round(Zero_plain_state *state)
 
 void Zero_plain_Permute_12rounds(Zero_plain_state *state)
 {
-    // DeclareVars; 
-    // State2Vars;
     Round(state, RC[0]);
     Round(state, RC[1]);
     Round(state, RC[2]);
@@ -320,21 +289,9 @@ void Zero_plain_Permute_12rounds(Zero_plain_state *state)
     Round(state, RC[9]);
     Round(state, RC[10]);
     Round(state, RC[11]);
-    // Vars2State;
 }
 
-void show_round_constants_arm(int n_r)
-{
-    char buffer[100];
-    for (int i = 1 - n_r; i <= 0; i++)
-    {
-        uint32_t RC_value = RC[i+(n_r -1)];
-        sprintf(buffer, "RC[%d] = %08x\n", i, RC_value);
-        send_USART_str(buffer);
-    }
-}
-
-//
+// Helper for printing the state in the layout of the reference code to ensure correctness.
 static inline uint32_t get_row_bit(const Zero_plain_state *state, int y, int x)
 {
     int word = y*4 + (x / 32); // which of the 4 words in row y
@@ -375,17 +332,6 @@ void print_state_ref_layout(const char* title, const Zero_plain_state *state)
     }
     *p = '\0';
     send_USART_str((unsigned char*)buf);
-}
-
-// See whether this works for bit-interleaved variant, in non-bitinterleaved it needs above
-void print_text(const char* title, uint32_t* text, int length) {
-    char buf[32];
-    send_USART_str((unsigned char*)title);
-    for(int i=0;i<length;i++){
-        snprintf(buf, sizeof(buf), "%08x ", (unsigned int)text[i]);
-        send_USART_str((unsigned char*)buf);
-    }
-    send_USART_str((unsigned char*)"\n");
 }
 
 /*
@@ -433,102 +379,6 @@ static inline void bit_deinterleave_state(const uint32_t input_words[12], Zero_p
     }
 }
 
-void test_bit_interleaving() {
-    send_USART_str((unsigned char*)"\nbit-interleaving tests\n");
-
-    uint32_t input_bits[4] = {0x0000000F, 0, 0, 0}; 
-    uint32_t output_bits[4];
-    bit_interleave_row(input_bits, output_bits);
-    
-    send_USART_str((unsigned char*)"Test with bits 0,1,2,3 set (Expected: each word has 0x1 at pos 0)\n");
-    print_text("Input Bits:  ", input_bits, 4);
-    print_text("Output Bits: ", output_bits, 4);
-
-    send_USART_str((unsigned char*)"\nTesting with reconstructing \n");
-
-    uint32_t original[4] = {0xC0FFEE12, 0xCAFEBABE, 0x01234567, 0xFEEDF00D};
-    uint32_t interleaved[4];
-    uint32_t reconstructed[4];
-
-
-    bit_interleave_row(original, interleaved);
-    
-    bit_deinterleave_row(interleaved, reconstructed);
-
-    print_text("Original:      ", original, 4);
-    print_text("Interleaved:   ", interleaved, 4);
-    print_text("Reconstructed: ", reconstructed, 4);
-}
-
-void test_rotation() {
-    uint32_t row[4];
-    char msg[128];
-
-    send_USART_str((unsigned char*)"\n Rotation Tests \n");
-
-    // TEST 1: (tau = 2)
-    memset(row, 0, 16);
-    row[0] = 0xAAAAAAAA; 
-    ROTL32Interleaved(row, 2); // should move two full words, no internal
-    sprintf(msg, "Test Tau=2: Word[2] expected 0xAAAAAAAA, Got: 0x%08X\n", (unsigned int)row[2]);
-    send_USART_str((unsigned char*)msg);
-
-    // TEST 2: (tau = 3)
-    memset(row, 0, 16);
-    row[1] = 0x00000001; 
-    ROTL32Interleaved(row, 3); // should move 2 words and rotate 1 internal
-    sprintf(msg, "Test Tau=3: Word[0] expected 0x00000002, Got: 0x%08X\n", (unsigned int)row[0]);
-    send_USART_str((unsigned char*)msg);
-
-    // TEST 3: (tau = 5)
-    memset(row, 0, 16);
-    row[3] = 0x00000001;
-    ROTL32Interleaved(row, 5); // should move to word 0 and rotate 5/4 = 1 + 1 = 2
-    sprintf(msg, "Test Tau=5: Word[0] expected 0x00000004, Got: 0x%08X\n", (unsigned int)row[0]);
-    send_USART_str((unsigned char*)msg);
-
-}
-
-void test_state_after_every_function_one_round() {
-    send_USART_str((unsigned char*)"\nTesting state after every function in one round\n");
-
-    Zero_plain_state state;
-    Zero_plain_initialize(&state);
-    Zero_plain_OverwriteWithZeroes(&state, 48);
-    uint8_t test_input[48] = {
-        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-        0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-        0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    };
-    Zero_plain_OverwriteBytes(&state, test_input, 0, sizeof(test_input));
-
-    print_state_ref_layout("Initial state: ", &state);
-
-    Zero_plain_state bit_interleaved_state;
-    bit_interleave_state(&state, bit_interleaved_state.A);
-    print_state_ref_layout("Interleaved state: ", &bit_interleaved_state);
-
-    Rho_east(&bit_interleaved_state);
-    bit_deinterleave_state(bit_interleaved_state.A, &state);
-    print_state_ref_layout("After Rho east de interleaved: ",&state);
-
-    Theta(&bit_interleaved_state);
-    bit_deinterleave_state(bit_interleaved_state.A, &state);
-    print_state_ref_layout("After Theta de interleaved: ", &state);
-
-    Rho_west(&bit_interleaved_state);
-    bit_deinterleave_state(bit_interleaved_state.A, &state);
-    print_state_ref_layout("After Rho west de interleaved: ", &state);
-
-    Iota(&bit_interleaved_state, RC[0]);
-    bit_deinterleave_state(bit_interleaved_state.A, &state);
-    print_state_ref_layout("After Iota de interleaved: ", &state);
-
-    Chi(&bit_interleaved_state);
-    bit_deinterleave_state(bit_interleaved_state.A, &state);
-    print_state_ref_layout("After Chi de interleaved: ", &state);
-}
-
 int main(void){
 
     clock_setup();
@@ -548,12 +398,6 @@ int main(void){
 
     Zero_plain_initialize(&state);
     Zero_plain_OverwriteWithZeroes(&state, 48);
-    uint8_t test_input[48] = {
-        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-        0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-        0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    };
-    Zero_plain_OverwriteBytes(&state, test_input, 0, sizeof(test_input));
 
     uint32_t interleaved_words[12];
 
@@ -562,26 +406,16 @@ int main(void){
     Zero_plain_state bit_interleaved_state;
     bit_interleave_state(&state, bit_interleaved_state.A);
     
-    print_state_ref_layout("Interleaved state: ", &bit_interleaved_state);
-
-    // show_round_constants_arm(12);
 
     oldcount = DWT_CYCCNT;
     Zero_plain_Permute_12rounds(&bit_interleaved_state);
     cyclecount = DWT_CYCCNT-oldcount;
-
-    print_state_ref_layout("Ciphertext after permuting: " ,&bit_interleaved_state);
 
     bit_deinterleave_state(bit_interleaved_state.A, &state);
     print_state_ref_layout("Deinterleaved ciphertext: ", &state);
 
     sprintf(buffer, "Cyclecount: %d", cyclecount);
     send_USART_str(buffer);
-
-    // test_state_after_every_function_one_round();
-
-    // test_bit_interleaving();
-    // test_rotation();
 
     while(1);
     

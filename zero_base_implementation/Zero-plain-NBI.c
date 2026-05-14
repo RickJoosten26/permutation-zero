@@ -1,6 +1,6 @@
 /*
 
-Plain Zero implementation without making use of bit-interleaving yet.
+Plain Zero implementation without making use of bit-interleaving.
 
 */
 
@@ -190,22 +190,6 @@ void Rho_west(Zero_plain_state *state){
 }
 
 /*
- Non bit-interleaved representation spreads round constant's 5 bits into even bits of a 32-bit word
- Explained: bit 0 of input goes to bit 0 of output, bit 1 of input goes to bit 2 of output, bit 2 of input goes to bit 4 of output, etc.
- Example (from reference paper): RC[-3] = 0x16 (decimal 22, binary 10110) becomes 0x114 (binary 0001 0001 0100)
- */
-static inline uint32_t spread5_to_even_bits(uint32_t q)
-{
-    uint32_t c = 0;
-    for (uint32_t i = 0; i < 5; i++) { // for each bit in q
-        if (q & (1u << i)){ // if bit i of q is set
-            c |= (1u << (2u * i)); // set bit 2*i of c
-        }
-    }
-    return c; 
-}
-
-/*
     Iota[R_C]
     A0 ← A0 + C
 */
@@ -277,16 +261,7 @@ void Zero_plain_Permute_12rounds(Zero_plain_state *state)
     Round(state, RC[11]);
 }
 
-void show_round_constants_c(int n_r)
-{
-    for (int i = 1 - n_r; i <= 0; i++)
-    {
-        uint32_t RC_value = RC[i+(n_r -1)];
-        printf("RC[%d] = %08x\n", i, spread5_to_even_bits(RC_value));
-    }
-}
-
-//
+// Helper for printing the state in the layout of the reference code to ensure correctness.
 static inline uint32_t get_row_bit(const Zero_plain_state *state, int y, int x)
 {
     int word = y*4 + (x / 32); // which of the 4 words in row y
@@ -329,41 +304,6 @@ void print_state_ref_layout(const char* title, const Zero_plain_state *state)
     send_USART_str((unsigned char*)buf);
 }
 
-void test_state_after_every_function_one_round(){
-    send_USART_str((unsigned char*)"\nTesting state after every function in one round\n");
-
-    Zero_plain_state state;
-    Zero_plain_initialize(&state);
-    Zero_plain_OverwriteWithZeroes(&state, 48);
-    uint8_t test_input[48] = {
-        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-        0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-        0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    };
-    Zero_plain_OverwriteBytes(&state, test_input, 0, sizeof(test_input));
-
-    send_USART_str((unsigned char*)"Initial state: ");
-    print_state_ref_layout("Initial state: ", &state);
-
-    Rho_east(&state);
-    print_state_ref_layout("After Rho east: ",&state);
-
-    Theta(&state);
-    print_state_ref_layout("After Theta: ", &state);
-
-    Rho_west(&state);
-    print_state_ref_layout("After Rho west: ", &state);
-
-    Iota(&state, RC[0]);
-    print_state_ref_layout("After Iota: ", &state);
-
-    Chi(&state);
-    print_state_ref_layout("After Chi: ", &state);
-
-}
-
-
-
 int main(void){
 
     clock_setup();
@@ -381,14 +321,9 @@ int main(void){
 
     Zero_plain_initialize(&state);
     Zero_plain_OverwriteWithZeroes(&state, 48);
+
     print_state_ref_layout("Plaintext: ", &state);
 
-
-    // uint8_t in[48] = {0,2,0,0,1,2,3,1,2,4,1,2,5,1,2,6,0,0,0,0,1,2,3,1,2,4,1,2,5,1,2,6,0,0,0,0,1,2,3,1,2,4,1,2,5,1,2,6};
-    // Zero_plain_OverwriteBytes(&state, in, 0, sizeof(in)); // Load input into state
-    // test rotation
-
-    show_round_constants_c(12);
 
     oldcount = DWT_CYCCNT;
     Zero_plain_Permute_12rounds(&state);
@@ -398,29 +333,6 @@ int main(void){
 
     sprintf(buffer, "Cyclecount: %d", cyclecount);
     send_USART_str(buffer);
-
-    // Test with an input
-
-    Zero_plain_state input_state;
-
-    Zero_plain_initialize(&state);
-    uint8_t test_input[48] = {
-        0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D, 0x1E, 0x1F,
-        0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x29, 0x2A, 0x2B, 0x2C, 0x2D, 0x2E, 0x2F, 
-        0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x3A, 0x3B, 0x3C, 0x3D, 0x3E, 0x3F  
-    };
-    Zero_plain_OverwriteBytes(&state, test_input, 0, sizeof(test_input));
-    send_USART_str((unsigned char*)"Test with input \n");
-    print_state_ref_layout("Plaintext: ", &state);
-    oldcount = DWT_CYCCNT;
-    Zero_plain_Permute_12rounds(&state);
-    cyclecount = DWT_CYCCNT-oldcount;
-    print_state_ref_layout("Ciphertext: ", &state);
-
-    sprintf(buffer, "Cyclecount: %d", cyclecount);
-    send_USART_str(buffer);
-
-    test_state_after_every_function_one_round();
 
     while(1);
     
